@@ -6,6 +6,17 @@ start of a session and update it (mark done / add new items) whenever you touch
 
 ## Open
 
+- [ ] **GapGarage added 2026-11-30** (Josh approved in chat; one push, Netlify at 282
+      credits): `apps.html` card (Coming Soon, video `-RsZt4OO3zg`), icon, `privacy.html`
+      box. Permission wording checked against the 1.1.0+5 manifest (no INTERNET or
+      ACCESS_NETWORK_STATE; no change needed). When it reaches Production: swap `#` for
+      the Play link and remove "Coming Soon". Not done (not in the request): no
+      `index.html` home card; GapGarage not added to the section 7 billing-diagnostics
+      list; no GapGarage line in the Android backup section (its cloud backup is off,
+      phone-to-phone transfer is on). "No internet permission" rests on the AAB and
+      bundletool APK check, not D1(b) on Play's own APK: re-check before it goes live.
+- [ ] GapOwe deploy: `Gap%20Owe%20App%20Icon.png` returned 200 on 2026-11-30, so the
+      older deploy-check item below can be closed once D-030's records are updated.
 - [ ] **DEPLOY CHECK, 2026-11-25:** `98cb338` (GapOwe) reached GitHub `main` at 00:04 but
       was not live 9 minutes later (apps.html still the old page, icon 404). See if it
       is live; if not, it is Josh's Netlify step in `HUMAN_TASKS.md`.

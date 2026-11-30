@@ -6,6 +6,11 @@ resolved or a new one comes up.
 
 ## Open
 
+- [ ] **GapGarage follow-ups (2026-11-30)**, say yes to any: (a) add a home-page card on
+      `index.html`; (b) add GapGarage to the privacy section 7 billing-diagnostics app
+      list; (c) add a GapGarage paragraph to the Android backup section (no Google cloud
+      backup; Android's phone-to-phone transfer can carry its data), because the
+      section's general "records are included" line does not describe it.
 - [ ] **Netlify did not publish the 2026-11-25 pushes** (`98cb338` GapOwe, `b82877c`
       TODO). GitHub `main` has them; 34 minutes after the first push the live site was
       still the 2026-11-19 version (icon 404). Netlify's and GitHub's status pages showed no
