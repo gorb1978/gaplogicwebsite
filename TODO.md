@@ -6,6 +6,14 @@ start of a session and update it (mark done / add new items) whenever you touch
 
 ## Open
 
+- [ ] **2026-12-01, second push (Josh approved as an exception):** GapIncident card switched
+      to its Play link; privacy.html got the Q-15 corrections (GapIncident draft changes 1-5).
+      Change 6 (18+ sentence) applied: Josh confirmed Play shows "18 and over". Card now has the
+      listing's full safety warning; privacy date is December 2026. Q-19 answered A.
+      GapApprentice "board-ready" wording was already fixed (`eeee611`, `131bc65`); no change.
+      GapOwe card unchanged. This closes the GapIncident "Coming Soon" and billing-diagnostics
+      parts of the item below. Still open: the "no internet permission" check on Play's own APK
+      for the production build (so far: Play build 2 PASS).
 - [ ] **2026-12-01 (Josh approved; one push, 262 credits):** GapGarage card switched to the
       Play link (live; Play-APK check on vc5 in its STATUS.md found no INTERNET, so the
       no-internet line is covered). GapOwe video now `EkejwuxPZvc` (still in review, button

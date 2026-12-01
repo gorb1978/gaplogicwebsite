@@ -6,8 +6,9 @@ resolved or a new one comes up.
 
 ## Open
 
-- [ ] **GapIncident site follow-ups (2026-12-01):** home-page card, card video, and the
-      section 7 billing-diagnostics list (same as the GapGarage question below).
+- [ ] **GapIncident (2026-12-01):** the GapIncident session still has to check the Play-delivered APK
+      of the production build.
+- [ ] **GapIncident site follow-ups (2026-12-01):** home-page card and card video.
 - [ ] **GapGarage follow-ups (2026-11-30)**, say yes to any: (a) add a home-page card on
       `index.html`; (b) add GapGarage to the privacy section 7 billing-diagnostics app
       list; (c) add a GapGarage paragraph to the Android backup section (no Google cloud
