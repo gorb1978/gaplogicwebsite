@@ -6,6 +6,14 @@ start of a session and update it (mark done / add new items) whenever you touch
 
 ## Open
 
+- [ ] **2026-12-01 (Josh approved; one push, 262 credits):** GapGarage card switched to the
+      Play link (live; Play-APK check on vc5 in its STATUS.md found no INTERNET, so the
+      no-internet line is covered). GapOwe video now `EkejwuxPZvc` (still in review, button
+      unchanged). GapIncident added (Coming Soon): card, icon, privacy box, written from its
+      listing text, brief and manifests. When GapIncident goes live: Play link, and confirm a
+      Play-APK check on the live build (so far: Play build 2 PASS, 1.0.2 AAB/APK PASS).
+      No `index.html` home cards for GapGarage or GapIncident; GapIncident has no video on
+      its card; neither is in the section 7 billing-diagnostics list.
 - [ ] **GapGarage added 2026-11-30** (Josh approved in chat; one push, Netlify at 282
       credits): `apps.html` card (Coming Soon, video `-RsZt4OO3zg`), icon, `privacy.html`
       box. Permission wording checked against the 1.1.0+5 manifest (no INTERNET or
