@@ -6,6 +6,11 @@ start of a session and update it (mark done / add new items) whenever you touch
 
 ## Open
 
+- [ ] **2026-12-07 (daily push, Netlify 221 credits):** GapOwe switched to its Play link
+      (Coming Soon removed) and its video changed to `lb7ptZOohkg`. GapGarage already matched
+      its draft (live since `74d9bea`); no change. GapOwe's "no internet permission" rests on the
+      Play-installed vc2 check (qa/p8_phone_checks.md); its STATUS.md plans the Production-APK
+      check after vc6. This closes the GapOwe "swap # for the Play link" item below.
 - [ ] **2026-12-01, second push (Josh approved as an exception):** GapIncident card switched
       to its Play link; privacy.html got the Q-15 corrections (GapIncident draft changes 1-5).
       Change 6 (18+ sentence) applied: Josh confirmed Play shows "18 and over". Card now has the
