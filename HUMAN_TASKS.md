@@ -6,6 +6,9 @@ resolved or a new one comes up.
 
 ## Open
 
+- [x] **Push the 2026-12-08 commit** (sleep diary page, privacy section 7 rating line): pushed
+      2026-12-10 with Josh's OK (Netlify had 197 credits). Put https://gaplogicsoftware.com/sleep-diary/
+      in the how-to video description.
 - [ ] **GapIncident (2026-12-01):** the GapIncident session still has to check the Play-delivered APK
       of the production build.
 - [ ] **GapIncident site follow-ups (2026-12-01):** home-page card and card video.

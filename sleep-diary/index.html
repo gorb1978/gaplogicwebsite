@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Printable Sleep Diary | GapLogic</title>
+    <meta name="description" content="A free one-week printable sleep diary (PDF). Fill in one row each morning and work out your sleep efficiency.">
+    <style>
+        :root { --bg-dark: #020617; --bg-card: #0f172a; --text-main: #f8fafc; --text-muted: #94a3b8; --accent-blue: #0ea5e9; --accent-teal: #14b8a6; --gradient-primary: linear-gradient(135deg, var(--accent-blue), var(--accent-teal)); }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Navigation */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 32px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        .logo img { height: 48px; width: auto; object-fit: contain; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; margin-left: 32px; font-weight: 500; transition: color 0.2s ease; }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-main); }
+        
+        .page-header { padding: 60px 0; text-align: center; }
+        .app-detail { padding: 60px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        .app-header { display: flex; align-items: center; gap: 32px; margin-bottom: 40px; }
+        .app-header img { width: 120px; height: 120px; border-radius: 24px; }
+        .content-box { background: var(--bg-card); padding: 32px; border-radius: 20px; margin-bottom: 24px; }
+        .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .badge { display: inline-block; padding: 6px 12px; background: var(--accent-teal); color: var(--bg-dark); border-radius: 6px; font-weight: 700; margin-bottom: 16px; }
+        .btn { display: inline-block; background: var(--text-main); color: var(--bg-dark); padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; margin-top: 20px; }
+        
+        /* List Styling */
+        .feature-list { list-style-type: none; }
+        .feature-list li { position: relative; padding-left: 24px; margin-bottom: 12px; color: var(--text-muted); }
+        .feature-list li::before { content: "•"; color: var(--accent-blue); font-size: 1.5rem; position: absolute; left: 0; top: -4px; }
+        
+        footer { margin-top: 80px; padding: 40px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; color: var(--text-muted); font-size: 0.875rem; }
+        @media (max-width: 768px) { .app-header { flex-direction: column; text-align: center; } .features-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+        .diary { max-width: 720px; margin: 0 auto; }
+        .diary p { color: var(--text-muted); margin-bottom: 16px; }
+        .diary h2 { margin-bottom: 16px; }
+        .formula { color: var(--text-main) !important; font-weight: 600; }
+        .note { font-size: 0.875rem; text-align: center; margin-top: 24px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="../index.html" class="logo"><img src="../splash_logo.png" alt="GapLogic Software Studio Logo"></a>
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../apps.html">Applications</a>
+                <a href="../privacy.html">Privacy Policy</a>
+            </div>
+        </nav>
+
+        <section class="page-header"><h1>Free printable sleep diary</h1></section>
+
+        <section class="diary">
+            <div class="content-box">
+                <p>A one-week sleep diary on a single page. Print it, keep it by the bed, and fill in one row each morning, within an hour of getting up: when you got into bed, when you started trying to sleep, roughly how long it took to drift off, how often and how long you were awake in the night, when you last woke, and when you got up for good. Rough guesses are fine. Don&#39;t watch the clock at night.</p>
+                <p>Then work out two numbers for the night. Time in bed is from getting into bed to getting up for good. Time asleep is from starting to try to sleep to the last time you woke, minus the minutes it took to drift off and the minutes you were awake in the night.</p>
+                <p class="formula">Sleep efficiency = time asleep &divide; time in bed &times; 100</p>
+                <p>For example, 6 h 30 min asleep (390 minutes) out of 8 hours in bed (480 minutes) is 390 &divide; 480 &times; 100 = 81.3%. Keep it going for at least a week, weekends included, and write down what happened rather than what you hoped for. If you see a doctor or sleep therapist, take the sheet with you.</p>
+                <div style="text-align: center;"><a href="GapJournal_Sleep_Diary_Printable.pdf" class="btn" download>Download the sleep diary (PDF)</a></div>
+            </div>
+
+            <div class="content-box" style="text-align: center;">
+                <h2>Prefer your phone? Gap Journal does the maths for you</h2>
+                <p>Log each night in Gap Journal and it works out your time in bed, time asleep and sleep efficiency for you.</p>
+                <div><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapjournal" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a></div>
+            </div>
+
+            <p class="note">Gap Journal is not a medical device. This sheet is for your own records.</p>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 GapLogic, LLC. All rights reserved.</p>
+            <p>Contact Administration: support@gaplogicsoftware.com</p>
+        </footer>
+    </div>
+</body>
+</html>

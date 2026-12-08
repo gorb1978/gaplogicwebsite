@@ -6,6 +6,11 @@ start of a session and update it (mark done / add new items) whenever you touch
 
 ## Open
 
+- [ ] **2026-12-10 (pushed with Josh's OK; Netlify 197 credits before the push):**
+      new page `/sleep-diary` (`sleep-diary/index.html` + the GapJournal printable PDF copied from
+      sleepdraft/design/marketing/printable), linked from the GapJournal card; privacy section 7
+      in-app rating sentence. GapOwe Play button was already live (`7a5ffd8`). After the push:
+      check (done on push day, see below) /sleep-diary loads, the PDF downloads, and the privacy line is live.
 - [ ] **2026-12-07 (daily push, Netlify 221 credits):** GapOwe switched to its Play link
       (Coming Soon removed) and its video changed to `lb7ptZOohkg`. GapGarage already matched
       its draft (live since `74d9bea`); no change. GapOwe's "no internet permission" rests on the
