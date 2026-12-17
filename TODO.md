@@ -6,6 +6,26 @@ start of a session and update it (mark done / add new items) whenever you touch
 
 ## Open
 
+- [ ] **2026-12-17 (directive D-044 item 1, LOCAL COMMIT ONLY, NOT PUSHED):** 12 free tool and printable
+      pages under `tools/<slug>/index.html` plus a hub `tools/index.html`, and a "Free Tools" nav link on
+      `index.html` and `apps.html` (privacy.html not touched). Slugs: sleep-efficiency-calculator (Gap Journal,
+      links /sleep-diary/), fluid-limit-converter (GapFluid, + daily fluid log), iou-split-calculator (GapOwe),
+      mpg-calculator (GapGarage, + oil change log), board-foot-calculator (GapCalc, + fractions),
+      fodmap-reintroduction-schedule (GapReintro), medication-schedule (GapMed), seizure-log (GapSeizure),
+      incident-log (GapIncident), check-register (GapRegister), apprenticeship-hours-log (GapApprentice),
+      water-intake-calculator (GapWater, same formula as the app's Pro goal calculator: 35 ml/kg + activity +
+      climate + pregnancy/breastfeeding, rounded to 50 ml). Plain HTML + inline JS, no external requests, no
+      storage, no cookies; printables print to PDF from the browser (landscape where wide; print shows only
+      the sheet). Every page was rendered in headless Edge (results checked, one script bug fixed: a function
+      named `top` clashed with window.top), tags balance, banned-claim grep clean.
+      **Before the push:** (1) each "on Google Play" button uses
+      `https://play.google.com/store/apps/details?id=<pkg>&listing=website`, the planned D-043 website source
+      listing. Play Console issues the real URL when Cowork creates each app's "website" custom listing; if
+      the name differs, change it in all 12 pages (one string per page; Play shows the default listing for an
+      unknown name, so the link still works meanwhile). (2) Cowork reviews the page text under D-042.
+      (3) Josh or Lee pushes once, with 50+ Netlify credits. After the push: fetch /tools/ and all 12 pages
+      (HTTP 200), check the nav link, and point the GapJournal card's printable link at
+      /tools/sleep-efficiency-calculator/ if wanted (not changed now).
 - [ ] **2026-12-10 (pushed with Josh's OK; Netlify 197 credits before the push):**
       new page `/sleep-diary` (`sleep-diary/index.html` + the GapJournal printable PDF copied from
       sleepdraft/design/marketing/printable), linked from the GapJournal card; privacy section 7

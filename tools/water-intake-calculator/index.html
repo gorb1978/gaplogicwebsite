@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Water Intake Calculator: How Much Water Should I Drink? | GapLogic</title>
+    <meta name="description" content="Free daily water intake calculator: a starting-point goal from your body weight, activity level and climate, shown in ml, litres, fluid ounces and cups.">
+    <link rel="canonical" href="https://gaplogicsoftware.com/tools/water-intake-calculator/">
+    <style>
+:root { --bg-dark: #020617; --bg-card: #0f172a; --text-main: #f8fafc; --text-muted: #94a3b8; --accent-blue: #0ea5e9; --accent-teal: #14b8a6; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 32px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+.logo img { height: 48px; width: auto; object-fit: contain; }
+.nav-links a { color: var(--text-muted); text-decoration: none; margin-left: 32px; font-weight: 500; }
+.nav-links a:hover, .nav-links a.active { color: var(--text-main); }
+.page-header { padding: 48px 0 24px; text-align: center; }
+.page-header p { color: var(--text-muted); max-width: 720px; margin: 12px auto 0; }
+.tool { max-width: 820px; margin: 0 auto; }
+.content-box { background: var(--bg-card); padding: 28px; border-radius: 20px; margin-bottom: 24px; }
+.content-box h2 { margin-bottom: 12px; font-size: 1.35rem; }
+.content-box h3 { margin: 16px 0 8px; font-size: 1.05rem; }
+.content-box p, .content-box li { color: var(--text-muted); margin-bottom: 10px; }
+.content-box ul, .content-box ol { padding-left: 22px; margin-bottom: 10px; }
+.content-box strong { color: var(--text-main); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+label { display: block; font-size: 0.9rem; color: var(--text-main); font-weight: 600; }
+label small { color: var(--text-muted); font-weight: 400; }
+input, select, textarea { width: 100%; margin-top: 4px; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #020617; color: var(--text-main); font-size: 1rem; }
+input[type=checkbox] { width: auto; margin-right: 8px; }
+.check { display: flex; align-items: center; font-weight: 500; }
+.btn { display: inline-block; background: var(--text-main); color: var(--bg-dark); padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; margin-top: 16px; border: 0; cursor: pointer; font-size: 1rem; }
+.btn.secondary { background: transparent; color: var(--text-main); border: 1px solid #475569; }
+.result { margin-top: 18px; padding: 16px 18px; border-radius: 12px; background: rgba(20, 184, 166, 0.12); border: 1px solid rgba(20, 184, 166, 0.4); }
+.result p { color: var(--text-main); margin-bottom: 4px; }
+.result .big { font-size: 1.6rem; font-weight: 800; }
+.error { color: #fca5a5 !important; }
+table.data { width: 100%; border-collapse: collapse; margin-top: 8px; }
+table.data th, table.data td { border-bottom: 1px solid #1e293b; padding: 6px 8px; text-align: left; color: var(--text-muted); }
+table.data th { color: var(--text-main); }
+.row-inputs { display: grid; gap: 8px; margin-bottom: 8px; }
+.phone-box { text-align: center; border: 1px solid rgba(14, 165, 233, 0.45); }
+.phone-box p { max-width: 640px; margin-left: auto; margin-right: auto; }
+.note { font-size: 0.875rem; text-align: center; color: var(--text-muted); margin: 8px auto 24px; max-width: 720px; }
+.sheet-wrap { overflow-x: auto; margin-bottom: 24px; }
+.sheet { background: #fff; color: #000; padding: 28px; border-radius: 8px; min-width: 720px; }
+.sheet h2 { font-size: 1.3rem; margin-bottom: 6px; color: #000; }
+.sheet .meta { display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 0.85rem; margin-bottom: 10px; }
+.sheet .meta span { white-space: nowrap; }
+.sheet table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.sheet th, .sheet td { border: 1px solid #555; padding: 4px 6px; text-align: left; vertical-align: top; color: #000; }
+.sheet th { background: #e2e8f0; }
+.sheet td { height: 30px; }
+.sheet .tall td { height: 64px; }
+.sheet .foot { font-size: 0.72rem; margin-top: 8px; color: #333; }
+.sheet .box { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #000; }
+footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; color: var(--text-muted); font-size: 0.875rem; }
+.hub a { color: var(--text-main); }
+@media (max-width: 768px) { .grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+@media print {
+  body { background: #fff; color: #000; }
+  .no-print, nav, footer { display: none !important; }
+  .container, .tool { max-width: none; padding: 0; margin: 0; }
+  .sheet-wrap { overflow: visible; margin: 0; }
+  .sheet { padding: 0; min-width: 0; border-radius: 0; }
+  .sheet tr { page-break-inside: avoid; }
+  .has-sheet .tool > *:not(.sheet-wrap) { display: none !important; }
+  .content-box, .result { background: #fff !important; border: 1px solid #999; }
+  .content-box h2, .content-box h3, .content-box p, .content-box li, .content-box strong, label, .result p { color: #000 !important; }
+}
+@media print { @page { margin: 12mm; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="../../index.html" class="logo"><img src="../../splash_logo.png" alt="GapLogic Software Studio Logo"></a>
+            <div class="nav-links">
+                <a href="../../index.html">Home</a>
+                <a href="../../apps.html">Applications</a>
+                <a href="../index.html">Free Tools</a>
+                <a href="../../privacy.html">Privacy Policy</a>
+            </div>
+        </nav>
+
+        <section class="page-header no-print">
+            <h1>Daily water intake calculator</h1>
+            <p>Get a starting-point daily water goal from your weight, how active you are and how hot it is where you live.</p>
+        </section>
+
+        <main class="tool">
+
+            <div class="content-box no-print">
+                <h2>Your details</h2>
+                <div class="grid">
+                    <label>Body weight <input type="number" id="wt" min="1" step="any" value="160"></label>
+                    <label>Unit <select id="wu"><option value="lb">pounds (lb)</option><option value="kg">kilograms (kg)</option></select></label>
+                    <label>Activity <select id="act">
+                        <option value="0">Sedentary (desk job, little exercise)</option>
+                        <option value="350" selected>Moderate (light exercise 1-3 times a week)</option>
+                        <option value="700">Active (exercise 4-5 times a week)</option>
+                        <option value="1050">Very active (daily intense exercise)</option>
+                    </select></label>
+                    <label>Climate <select id="cli">
+                        <option value="0">Temperate (mild)</option>
+                        <option value="300">Hot (warm summer or tropical)</option>
+                        <option value="500">Very hot (extreme heat or high humidity)</option>
+                    </select></label>
+                    <label class="check"><input type="checkbox" id="preg">Pregnant</label>
+                    <label class="check"><input type="checkbox" id="bf">Breastfeeding</label>
+                </div>
+                <div id="out" class="result" aria-live="polite"></div>
+            </div>
+
+            <div class="content-box">
+                <h2>How this water goal is worked out</h2>
+                <ol>
+                    <li>Start from body weight: 35 ml per kg (about half an ounce per pound).</li>
+                    <li>Add for activity: 350 ml for moderate, 700 ml for active, 1,050 ml for very active.</li>
+                    <li>Add for climate: 300 ml for hot, 500 ml for very hot.</li>
+                    <li>Add 300 ml if pregnant and 500 ml if breastfeeding.</li>
+                    <li>Round to the nearest 50 ml.</li>
+                </ol>
+                <p>Example: 160 lb is about 72.6 kg. 72.6 &times; 35 = 2,540 ml, plus 350 ml for moderate activity = 2,890 ml, rounded to 2,900 ml (about 98 fl oz, or 12 cups).</p>
+                <p>Treat the number as a starting point, not a rule. Other drinks and food count towards it too. Spread it across the day rather than drinking it all at once, and drink more on hot days or when you sweat a lot.</p>
+            </div>
+
+            <div class="content-box phone-box no-print">
+                <h2>Do this on your phone: GapWater on Google Play</h2>
+                <p>GapWater logs water in a tap with a progress ring and a daily streak, and counts coffee, tea and other drinks with their own hydration values. Its Pro goal calculator uses the same method as this page and sets the goal for you.</p>
+                <div><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapwater&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">GapWater on Google Play</a></div>
+            </div>
+
+            <p class="note no-print">A general starting point, not medical advice. If a doctor has given you a fluid limit (for example for kidney or heart conditions), follow that instead. This page runs entirely in your browser: what you type is not saved or sent anywhere, and it keeps working offline once loaded. No cookies, no tracking.</p>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 GapLogic, LLC. All rights reserved.</p>
+            <p>Contact Administration: support@gaplogicsoftware.com</p>
+        </footer>
+    </div>
+    <script>
+function $(id){return document.getElementById(id);}
+function v(id){var x=parseFloat($(id).value);return isNaN(x)?null:x;}
+function fmt(n,d){return Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});}
+function hm(m){m=Math.round(m);return Math.floor(m/60)+' h '+(m%60)+' min';}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function addDays(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
+function parseDate(s){if(!s)return null;var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+function dstr(d){return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});}
+function rows(n,cells){var h='';for(var i=0;i<n;i++){h+='<tr>'+new Array(cells+1).join('<td></td>')+'</tr>';}return h;}
+
+function calc(){
+  var w=v('wt'),o=$('out');
+  if(w===null||w<=0){o.innerHTML='<p class="error">Enter your weight.</p>';return;}
+  var kg=$('wu').value==='lb'?w*0.453592:w;
+  if(kg<20||kg>300){o.innerHTML='<p class="error">Check the weight and unit.</p>';return;}
+  var ml=kg*35+(+$('act').value)+(+$('cli').value)+($('preg').checked?300:0)+($('bf').checked?500:0);
+  ml=Math.round(ml/50)*50;
+  o.innerHTML='<p class="big">'+fmt(ml,0)+' ml a day</p><p>'+fmt(ml/1000,2)+' L &middot; '+fmt(ml/29.5735,0)+' US fl oz &middot; about '+fmt(ml/236.588,1)+' cups (8 oz)</p>';
+}
+['wt','wu','act','cli','preg','bf'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+calc();
+    </script>
+</body>
+</html>

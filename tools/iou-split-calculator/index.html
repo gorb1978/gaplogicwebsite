@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill Split and IOU Calculator: Who Owes Whom | GapLogic</title>
+    <meta name="description" content="Free bill split calculator with tip, plus a who-owes-whom calculator that works out the fewest payments to settle up a group.">
+    <link rel="canonical" href="https://gaplogicsoftware.com/tools/iou-split-calculator/">
+    <style>
+:root { --bg-dark: #020617; --bg-card: #0f172a; --text-main: #f8fafc; --text-muted: #94a3b8; --accent-blue: #0ea5e9; --accent-teal: #14b8a6; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 32px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+.logo img { height: 48px; width: auto; object-fit: contain; }
+.nav-links a { color: var(--text-muted); text-decoration: none; margin-left: 32px; font-weight: 500; }
+.nav-links a:hover, .nav-links a.active { color: var(--text-main); }
+.page-header { padding: 48px 0 24px; text-align: center; }
+.page-header p { color: var(--text-muted); max-width: 720px; margin: 12px auto 0; }
+.tool { max-width: 820px; margin: 0 auto; }
+.content-box { background: var(--bg-card); padding: 28px; border-radius: 20px; margin-bottom: 24px; }
+.content-box h2 { margin-bottom: 12px; font-size: 1.35rem; }
+.content-box h3 { margin: 16px 0 8px; font-size: 1.05rem; }
+.content-box p, .content-box li { color: var(--text-muted); margin-bottom: 10px; }
+.content-box ul, .content-box ol { padding-left: 22px; margin-bottom: 10px; }
+.content-box strong { color: var(--text-main); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+label { display: block; font-size: 0.9rem; color: var(--text-main); font-weight: 600; }
+label small { color: var(--text-muted); font-weight: 400; }
+input, select, textarea { width: 100%; margin-top: 4px; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #020617; color: var(--text-main); font-size: 1rem; }
+input[type=checkbox] { width: auto; margin-right: 8px; }
+.check { display: flex; align-items: center; font-weight: 500; }
+.btn { display: inline-block; background: var(--text-main); color: var(--bg-dark); padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; margin-top: 16px; border: 0; cursor: pointer; font-size: 1rem; }
+.btn.secondary { background: transparent; color: var(--text-main); border: 1px solid #475569; }
+.result { margin-top: 18px; padding: 16px 18px; border-radius: 12px; background: rgba(20, 184, 166, 0.12); border: 1px solid rgba(20, 184, 166, 0.4); }
+.result p { color: var(--text-main); margin-bottom: 4px; }
+.result .big { font-size: 1.6rem; font-weight: 800; }
+.error { color: #fca5a5 !important; }
+table.data { width: 100%; border-collapse: collapse; margin-top: 8px; }
+table.data th, table.data td { border-bottom: 1px solid #1e293b; padding: 6px 8px; text-align: left; color: var(--text-muted); }
+table.data th { color: var(--text-main); }
+.row-inputs { display: grid; gap: 8px; margin-bottom: 8px; }
+.phone-box { text-align: center; border: 1px solid rgba(14, 165, 233, 0.45); }
+.phone-box p { max-width: 640px; margin-left: auto; margin-right: auto; }
+.note { font-size: 0.875rem; text-align: center; color: var(--text-muted); margin: 8px auto 24px; max-width: 720px; }
+.sheet-wrap { overflow-x: auto; margin-bottom: 24px; }
+.sheet { background: #fff; color: #000; padding: 28px; border-radius: 8px; min-width: 720px; }
+.sheet h2 { font-size: 1.3rem; margin-bottom: 6px; color: #000; }
+.sheet .meta { display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 0.85rem; margin-bottom: 10px; }
+.sheet .meta span { white-space: nowrap; }
+.sheet table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.sheet th, .sheet td { border: 1px solid #555; padding: 4px 6px; text-align: left; vertical-align: top; color: #000; }
+.sheet th { background: #e2e8f0; }
+.sheet td { height: 30px; }
+.sheet .tall td { height: 64px; }
+.sheet .foot { font-size: 0.72rem; margin-top: 8px; color: #333; }
+.sheet .box { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #000; }
+footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; color: var(--text-muted); font-size: 0.875rem; }
+.hub a { color: var(--text-main); }
+@media (max-width: 768px) { .grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+@media print {
+  body { background: #fff; color: #000; }
+  .no-print, nav, footer { display: none !important; }
+  .container, .tool { max-width: none; padding: 0; margin: 0; }
+  .sheet-wrap { overflow: visible; margin: 0; }
+  .sheet { padding: 0; min-width: 0; border-radius: 0; }
+  .sheet tr { page-break-inside: avoid; }
+  .has-sheet .tool > *:not(.sheet-wrap) { display: none !important; }
+  .content-box, .result { background: #fff !important; border: 1px solid #999; }
+  .content-box h2, .content-box h3, .content-box p, .content-box li, .content-box strong, label, .result p { color: #000 !important; }
+}
+@media print { @page { margin: 12mm; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="../../index.html" class="logo"><img src="../../splash_logo.png" alt="GapLogic Software Studio Logo"></a>
+            <div class="nav-links">
+                <a href="../../index.html">Home</a>
+                <a href="../../apps.html">Applications</a>
+                <a href="../index.html">Free Tools</a>
+                <a href="../../privacy.html">Privacy Policy</a>
+            </div>
+        </nav>
+
+        <section class="page-header no-print">
+            <h1>Bill split and who-owes-whom calculator</h1>
+            <p>Split one bill evenly, or enter what everyone paid for a trip or a night out and see who pays whom to settle up.</p>
+        </section>
+
+        <main class="tool">
+
+            <div class="content-box no-print">
+                <h2>Split a bill</h2>
+                <div class="grid">
+                    <label>Bill total <input type="number" id="total" min="0" step="0.01" value="120"></label>
+                    <label>Tip % <small>(0 for none)</small> <input type="number" id="tip" min="0" step="0.5" value="18"></label>
+                    <label>Number of people <input type="number" id="ppl" min="1" value="4"></label>
+                </div>
+                <div id="out1" class="result" aria-live="polite"></div>
+            </div>
+
+            <div class="content-box no-print">
+                <h2>Who owes whom</h2>
+                <p>Enter each person and what they paid (0 if they paid nothing). Costs are shared equally.</p>
+                <div id="people"></div>
+                <button type="button" class="btn secondary" id="add">Add a person</button>
+                <div id="out2" class="result" aria-live="polite"></div>
+            </div>
+
+            <div class="content-box">
+                <h2>How to split costs fairly</h2>
+                <ol>
+                    <li>Add up everything the group spent. That's the total.</li>
+                    <li>Divide by the number of people for each person's fair share.</li>
+                    <li>Each person's balance is what they paid minus their fair share. Positive means they're owed money; negative means they owe.</li>
+                    <li>Settle by having the person who owes the most pay the person who is owed the most, then repeat. This keeps the number of payments low.</li>
+                </ol>
+                <p>Amounts are rounded to the cent, so a split can be a cent or two off the total. Agree who covers the odd cent before you pay.</p>
+            </div>
+
+            <div class="content-box phone-box no-print">
+                <h2>Do this on your phone: GapOwe on Google Play</h2>
+                <p>GapOwe keeps track of money lent and borrowed, in both directions, with partial repayments, a running balance for each person, due-date reminders and a ready-to-send "pay me back" message you can edit. It doesn't move, lend or request money.</p>
+                <div><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapowe&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">GapOwe on Google Play</a></div>
+            </div>
+
+            <p class="note no-print">A calculator only. Neither this page nor GapOwe moves, lends or requests money. This page runs entirely in your browser: what you type is not saved or sent anywhere, and it keeps working offline once loaded. No cookies, no tracking.</p>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 GapLogic, LLC. All rights reserved.</p>
+            <p>Contact Administration: support@gaplogicsoftware.com</p>
+        </footer>
+    </div>
+    <script>
+function $(id){return document.getElementById(id);}
+function v(id){var x=parseFloat($(id).value);return isNaN(x)?null:x;}
+function fmt(n,d){return Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});}
+function hm(m){m=Math.round(m);return Math.floor(m/60)+' h '+(m%60)+' min';}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function addDays(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
+function parseDate(s){if(!s)return null;var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+function dstr(d){return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});}
+function rows(n,cells){var h='';for(var i=0;i<n;i++){h+='<tr>'+new Array(cells+1).join('<td></td>')+'</tr>';}return h;}
+
+function split(){
+  var t=v('total'),tip=v('tip')||0,n=Math.max(1,Math.round(v('ppl')||1)),o=$('out1');
+  if(t===null||t<0){o.innerHTML='<p class="error">Enter the bill total.</p>';return;}
+  var tipAmt=t*tip/100,all=t+tipAmt;
+  o.innerHTML='<p>Tip: '+fmt(tipAmt,2)+' &middot; Total with tip: '+fmt(all,2)+'</p><p class="big">Each person pays '+fmt(Math.ceil(all/n*100)/100,2)+'</p><p>(rounded up to the cent; exact share '+fmt(all/n,4)+')</p>';
+}
+var names=['Alex','Sam','Jordan'],paid=[60,25,0];
+function addRow(name,amt){
+  var d=document.createElement('div');d.className='row-inputs';d.style.gridTemplateColumns='2fr 1fr';
+  d.innerHTML='<input type="text" class="pn" placeholder="Name" aria-label="Name"><input type="number" class="pa" min="0" step="0.01" placeholder="Paid" aria-label="Amount paid">';
+  d.querySelector('.pn').value=name||'';d.querySelector('.pa').value=(amt===undefined?'':amt);
+  $('people').appendChild(d);d.querySelectorAll('input').forEach(function(i){i.addEventListener('input',settle);});
+}
+function settle(){
+  var ps=[];document.querySelectorAll('#people .row-inputs').forEach(function(r,i){
+    var n=r.querySelector('.pn').value.trim()||('Person '+(i+1)),a=parseFloat(r.querySelector('.pa').value);ps.push({n:n,p:isNaN(a)?0:a});});
+  var o=$('out2');if(ps.length<2){o.innerHTML='<p>Add at least two people.</p>';return;}
+  var tot=0;ps.forEach(function(x){tot+=x.p;});var share=tot/ps.length;
+  var bal=ps.map(function(x){return {n:x.n,b:Math.round((x.p-share)*100)};});
+  var out=[],guard=0;
+  while(guard++<200){
+    bal.sort(function(a,b){return a.b-b.b;});var lo=bal[0],hi=bal[bal.length-1];
+    if(lo.b>-1||hi.b<1)break;var amt=Math.min(-lo.b,hi.b);lo.b+=amt;hi.b-=amt;
+    out.push('<p><strong>'+esc(lo.n)+'</strong> pays <strong>'+esc(hi.n)+'</strong> '+fmt(amt/100,2)+'</p>');
+  }
+  o.innerHTML='<p>Total spent: '+fmt(tot,2)+' &middot; Fair share each: '+fmt(share,2)+'</p>'+(out.length?out.join(''):'<p>Everyone is already square.</p>');
+}
+$('add').addEventListener('click',function(){addRow('',0);settle();});
+for(var i=0;i<names.length;i++)addRow(names[i],paid[i]);
+['total','tip','ppl'].forEach(function(id){$(id).addEventListener('input',split);});
+split();settle();
+    </script>
+</body>
+</html>

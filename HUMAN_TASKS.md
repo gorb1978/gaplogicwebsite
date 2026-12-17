@@ -6,6 +6,10 @@ resolved or a new one comes up.
 
 ## Open
 
+- [ ] **Push the D-044 free tools pages (2026-12-17, local commit, see TODO.md):** 12 pages under
+      /tools/ plus the hub and a "Free Tools" nav link. Needs Josh's (or Lee's) yes and push, once,
+      after Netlify > Usage & billing shows 50+ credits. Ideally after Cowork has created the
+      "website" custom store listings (D-043), so the Play buttons carry the real source-listing URL.
 - [x] **Push the 2026-12-08 commit** (sleep diary page, privacy section 7 rating line): pushed
       2026-12-10 with Josh's OK (Netlify had 197 credits). Put https://gaplogicsoftware.com/sleep-diary/
       in the how-to video description.

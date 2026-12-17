@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Printable Medication Schedule and Weekly Pill Chart (Free) | GapLogic</title>
+    <meta name="description" content="Make a free printable weekly medication schedule: list each medicine, dose and time, and print a tick-box chart for the week.">
+    <link rel="canonical" href="https://gaplogicsoftware.com/tools/medication-schedule/">
+    <style>
+:root { --bg-dark: #020617; --bg-card: #0f172a; --text-main: #f8fafc; --text-muted: #94a3b8; --accent-blue: #0ea5e9; --accent-teal: #14b8a6; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 32px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+.logo img { height: 48px; width: auto; object-fit: contain; }
+.nav-links a { color: var(--text-muted); text-decoration: none; margin-left: 32px; font-weight: 500; }
+.nav-links a:hover, .nav-links a.active { color: var(--text-main); }
+.page-header { padding: 48px 0 24px; text-align: center; }
+.page-header p { color: var(--text-muted); max-width: 720px; margin: 12px auto 0; }
+.tool { max-width: 820px; margin: 0 auto; }
+.content-box { background: var(--bg-card); padding: 28px; border-radius: 20px; margin-bottom: 24px; }
+.content-box h2 { margin-bottom: 12px; font-size: 1.35rem; }
+.content-box h3 { margin: 16px 0 8px; font-size: 1.05rem; }
+.content-box p, .content-box li { color: var(--text-muted); margin-bottom: 10px; }
+.content-box ul, .content-box ol { padding-left: 22px; margin-bottom: 10px; }
+.content-box strong { color: var(--text-main); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+label { display: block; font-size: 0.9rem; color: var(--text-main); font-weight: 600; }
+label small { color: var(--text-muted); font-weight: 400; }
+input, select, textarea { width: 100%; margin-top: 4px; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #020617; color: var(--text-main); font-size: 1rem; }
+input[type=checkbox] { width: auto; margin-right: 8px; }
+.check { display: flex; align-items: center; font-weight: 500; }
+.btn { display: inline-block; background: var(--text-main); color: var(--bg-dark); padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; margin-top: 16px; border: 0; cursor: pointer; font-size: 1rem; }
+.btn.secondary { background: transparent; color: var(--text-main); border: 1px solid #475569; }
+.result { margin-top: 18px; padding: 16px 18px; border-radius: 12px; background: rgba(20, 184, 166, 0.12); border: 1px solid rgba(20, 184, 166, 0.4); }
+.result p { color: var(--text-main); margin-bottom: 4px; }
+.result .big { font-size: 1.6rem; font-weight: 800; }
+.error { color: #fca5a5 !important; }
+table.data { width: 100%; border-collapse: collapse; margin-top: 8px; }
+table.data th, table.data td { border-bottom: 1px solid #1e293b; padding: 6px 8px; text-align: left; color: var(--text-muted); }
+table.data th { color: var(--text-main); }
+.row-inputs { display: grid; gap: 8px; margin-bottom: 8px; }
+.phone-box { text-align: center; border: 1px solid rgba(14, 165, 233, 0.45); }
+.phone-box p { max-width: 640px; margin-left: auto; margin-right: auto; }
+.note { font-size: 0.875rem; text-align: center; color: var(--text-muted); margin: 8px auto 24px; max-width: 720px; }
+.sheet-wrap { overflow-x: auto; margin-bottom: 24px; }
+.sheet { background: #fff; color: #000; padding: 28px; border-radius: 8px; min-width: 720px; }
+.sheet h2 { font-size: 1.3rem; margin-bottom: 6px; color: #000; }
+.sheet .meta { display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 0.85rem; margin-bottom: 10px; }
+.sheet .meta span { white-space: nowrap; }
+.sheet table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.sheet th, .sheet td { border: 1px solid #555; padding: 4px 6px; text-align: left; vertical-align: top; color: #000; }
+.sheet th { background: #e2e8f0; }
+.sheet td { height: 30px; }
+.sheet .tall td { height: 64px; }
+.sheet .foot { font-size: 0.72rem; margin-top: 8px; color: #333; }
+.sheet .box { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #000; }
+footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; color: var(--text-muted); font-size: 0.875rem; }
+.hub a { color: var(--text-main); }
+@media (max-width: 768px) { .grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+@media print {
+  body { background: #fff; color: #000; }
+  .no-print, nav, footer { display: none !important; }
+  .container, .tool { max-width: none; padding: 0; margin: 0; }
+  .sheet-wrap { overflow: visible; margin: 0; }
+  .sheet { padding: 0; min-width: 0; border-radius: 0; }
+  .sheet tr { page-break-inside: avoid; }
+  .has-sheet .tool > *:not(.sheet-wrap) { display: none !important; }
+  .content-box, .result { background: #fff !important; border: 1px solid #999; }
+  .content-box h2, .content-box h3, .content-box p, .content-box li, .content-box strong, label, .result p { color: #000 !important; }
+}
+@media print { @page { size: landscape; margin: 10mm; } }
+    </style>
+</head>
+<body class="has-sheet">
+    <div class="container">
+        <nav>
+            <a href="../../index.html" class="logo"><img src="../../splash_logo.png" alt="GapLogic Software Studio Logo"></a>
+            <div class="nav-links">
+                <a href="../../index.html">Home</a>
+                <a href="../../apps.html">Applications</a>
+                <a href="../index.html">Free Tools</a>
+                <a href="../../privacy.html">Privacy Policy</a>
+            </div>
+        </nav>
+
+        <section class="page-header no-print">
+            <h1>Printable medication schedule</h1>
+            <p>List your medicines and the times you take them, then print a weekly chart to tick off each dose.</p>
+        </section>
+
+        <main class="tool">
+
+            <div class="content-box no-print">
+                <h2>Your medicines</h2>
+                <div class="grid">
+                    <label>Whose chart <small>(optional)</small> <input type="text" id="who"></label>
+                    <label>Week starting <input type="date" id="start"></label>
+                </div>
+                <p style="margin-top: 14px;">One line per medicine. Times separated by commas, for example 8:00, 20:00.</p>
+                <div class="row-inputs" style="grid-template-columns: 2fr 1fr 1.5fr 2fr; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0;"><span>Medicine</span><span>Dose</span><span>Times</span><span>Notes (with food...)</span></div>
+                <div id="meds"></div>
+                <button type="button" class="btn secondary" id="add">Add a medicine</button>
+            </div>
+
+            <div class="sheet-wrap">
+                <div class="sheet" id="sheet">
+                    <h2>Medication schedule</h2>
+                    <div class="meta"><span>Name: <b id="sWho">____________________</b></span><span id="sWeek"></span><span>Pharmacy phone: ______________</span></div>
+                    <table>
+                        <thead id="sHead"></thead>
+                        <tbody id="sRows"></tbody>
+                    </table>
+                    <p class="foot">Tick each box when the dose is taken. gaplogicsoftware.com/tools/medication-schedule &middot; Follow your prescriber's instructions and the label.</p>
+                </div>
+            </div>
+            <div class="no-print" style="text-align: center;"><button type="button" class="btn" onclick="window.print()">Print or save as PDF</button></div>
+
+            <div class="content-box">
+                <h2>How to make a medication schedule that works</h2>
+                <ol>
+                    <li>Gather every medicine, vitamin and supplement you take, with the labels.</li>
+                    <li>Write each one with its dose and the times of day you take it. A medicine taken twice a day gets two lines, one per time.</li>
+                    <li>Add notes that matter: with food, on an empty stomach, at bedtime.</li>
+                    <li>Print it, put it where you take your pills, and tick each dose as you take it, so you can see at a glance whether today's dose is done.</li>
+                    <li>Take it to appointments and ask your pharmacist to check it against your prescriptions.</li>
+                </ol>
+            </div>
+
+            <div class="content-box phone-box no-print">
+                <h2>Do this on your phone: GapMed on Google Play</h2>
+                <p>GapMed reminds you to take your pills with local alarms (Take, Skip or Snooze) that fire on schedule, offline and with the app closed, and can warn you when pills are running low. GapMed is a reminder tool, not a medical device.</p>
+                <div><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapmed&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">GapMed on Google Play</a></div>
+            </div>
+
+            <p class="note no-print">This chart is a reminder aid, not medical advice. Follow your prescriber's or pharmacist's instructions and the label. This page runs entirely in your browser: what you type is not saved or sent anywhere, and it keeps working offline once loaded. No cookies, no tracking.</p>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 GapLogic, LLC. All rights reserved.</p>
+            <p>Contact Administration: support@gaplogicsoftware.com</p>
+        </footer>
+    </div>
+    <script>
+function $(id){return document.getElementById(id);}
+function v(id){var x=parseFloat($(id).value);return isNaN(x)?null:x;}
+function fmt(n,d){return Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});}
+function hm(m){m=Math.round(m);return Math.floor(m/60)+' h '+(m%60)+' min';}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function addDays(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
+function parseDate(s){if(!s)return null;var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+function dstr(d){return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});}
+function rows(n,cells){var h='';for(var i=0;i<n;i++){h+='<tr>'+new Array(cells+1).join('<td></td>')+'</tr>';}return h;}
+
+function addRow(a){
+  a=a||['','','',''];var d=document.createElement('div');d.className='row-inputs';d.style.gridTemplateColumns='2fr 1fr 1.5fr 2fr';
+  d.innerHTML='<input type="text" aria-label="Medicine"><input type="text" aria-label="Dose"><input type="text" aria-label="Times"><input type="text" aria-label="Notes">';
+  var ins=d.querySelectorAll('input');for(var i=0;i<4;i++){ins[i].value=a[i];ins[i].addEventListener('input',build);}
+  $('meds').appendChild(d);
+}
+function build(){
+  var s=parseDate($('start').value),h='<tr><th style="width: 20%;">Medicine</th><th style="width: 10%;">Dose</th><th style="width: 8%;">Time</th>';
+  for(var i=0;i<7;i++){h+='<th style="text-align: center;">'+(s?dstr(addDays(s,i)):['Day 1','Day 2','Day 3','Day 4','Day 5','Day 6','Day 7'][i])+'</th>';}
+  $('sHead').innerHTML=h+'<th style="width: 16%;">Notes</th></tr>';
+  var b='',box='<td style="text-align: center;"><span class="box"></span></td>',boxes=new Array(8).join(box),n=0;
+  document.querySelectorAll('#meds .row-inputs').forEach(function(r){
+    var x=r.querySelectorAll('input'),name=x[0].value.trim();if(!name)return;
+    var times=x[2].value.split(',').map(function(t){return t.trim();}).filter(Boolean);if(!times.length)times=[''];
+    times.forEach(function(t){n++;b+='<tr><td>'+esc(name)+'</td><td>'+esc(x[1].value)+'</td><td>'+esc(t)+'</td>'+boxes+'<td>'+esc(x[3].value)+'</td></tr>';});
+  });
+  for(var k=0;k<Math.max(3,8-n);k++){b+='<tr><td></td><td></td><td></td>'+boxes+'<td></td></tr>';}
+  $('sRows').innerHTML=b;$('sWho').textContent=$('who').value.trim()||'____________________';
+  $('sWeek').textContent=s?'Week of '+s.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}):'Week of ______________';
+}
+$('add').addEventListener('click',function(){addRow();build();});
+addRow(['Example: vitamin D','1 tablet','8:00','with breakfast']);addRow();addRow();
+['who','start'].forEach(function(id){$(id).addEventListener('input',build);});
+build();
+    </script>
+</body>
+</html>
