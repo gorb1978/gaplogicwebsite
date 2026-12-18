@@ -74,6 +74,12 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
   .content-box h2, .content-box h3, .content-box p, .content-box li, .content-box strong, label, .result p { color: #000 !important; }
 }
 @media print { @page { size: landscape; margin: 10mm; } }
+footer .social a { color: inherit; text-decoration: underline; margin: 0 8px; }
+footer .social a:hover { color: var(--text-main); }
+.qr-under { margin-top: 16px; text-align: center; }
+.qr-under img { display: block; width: 122px; height: 122px; margin: 0 auto 6px; padding: 6px; background: #fff; border-radius: 8px; }
+.qr-under span { font-size: 0.85rem; color: var(--text-muted); }
+@media (max-width: 699px) { .qr-under { display: none; } }
     </style>
 </head>
 <body class="has-sheet">
@@ -128,7 +134,7 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
             <div class="content-box phone-box no-print">
                 <h2>Do this on your phone: GapOwe on Google Play</h2>
                 <p>GapOwe keeps track of money lent and borrowed, in both directions, with partial repayments, a running balance for each person, due-date reminders and a ready-to-send "pay me back" message you can edit. It doesn't move, lend or request money.</p>
-                <div><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapowe&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">GapOwe on Google Play</a></div>
+                <div><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapowe&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">GapOwe on Google Play</a><div class="qr-under"><img src="../qr/gapowe.png" alt="QR code linking to GapOwe on Google Play" width="122" height="122"><span>Scan to get it on your phone</span></div></div>
             </div>
 
             <p class="note no-print">A personal record only. Neither this page nor GapOwe moves, lends or requests money, and a log is not a legal contract. This page runs entirely in your browser: what you type is not saved or sent anywhere, and it keeps working offline once loaded. No cookies, no tracking.</p>
@@ -137,6 +143,7 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
         <footer>
             <p>&copy; 2026 GapLogic, LLC. All rights reserved.</p>
             <p>Contact Administration: support@gaplogicsoftware.com</p>
+            <p class="social"><a href="https://www.youtube.com/channel/UC5NqmhbL1_TgYG2aBCBV3KA" target="_blank" rel="noopener">YouTube</a> <a href="https://www.tiktok.com/@gaplogicsoftware" target="_blank" rel="noopener">TikTok</a> <a href="https://www.instagram.com/gaplogicsoftware/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.pinterest.com/gaplogicsoftware/" target="_blank" rel="noopener">Pinterest</a></p>
         </footer>
     </div>
 </body>

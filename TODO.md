@@ -6,7 +6,15 @@ start of a session and update it (mark done / add new items) whenever you touch
 
 ## Open
 
-- [ ] **2026-12-18 (D-044 revisions, LOCAL COMMIT ONLY, NOT PUSHED; Josh previews first):** (1) 32px margin below every
+- [x] **2026-12-18/19 (Josh approved the tools pages 29b0211 and one push):** Pinterest `p:domain_verify` meta in index.html head;
+      footer social links (YouTube, TikTok, Instagram, Pinterest; new tab, rel=noopener) on every page incl. /sleep-diary/;
+      QR code (110px, white padding, "Scan to get it on your phone", hidden under 700px) under every live-app Play button on
+      apps.html, sleep-diary and the tool pages. The Play button URLs on apps.html and /sleep-diary/ now carry
+      `&listing=website` too, so every QR decodes to exactly its button URL (36 QR images decoded with jsQR: all match).
+      index.html has no Play buttons (only "View Details"), so no QR there. GapBudget/GapLock/GapNotes "Coming Soon" cards are
+      unchanged (no QR). Pushed once; see the commit hash in the chat report. After D-043: if the real website listing name
+      differs from `website`, change it in apps.html, sleep-diary, 12 tool pages and regenerate tools/qr/*.png.
+- [x] **2026-12-18 (D-044 revisions; Josh approved them, pushed 2026-12-19 with the social/QR commit):** (1) 32px margin below every
       "Print or save as PDF" button; (2) "Only you can see what you type here. Nothing is saved; refresh to clear."
       on every tool with input boxes; (3) print footer (inside the sheet) with a static QR PNG (`tools/qr/<pkg>.png`,
       generated locally with the node `qrcode` package, same URL as the page's Play button incl. `&listing=website`;
@@ -19,7 +27,7 @@ start of a session and update it (mark done / add new items) whenever you touch
       one page again (check register, seizure log and IOU log had their blank rows trimmed to make room; FODMAP calendar
       was already 3 pages). The old URLs (/tools/board-foot-calculator/ etc.) were never pushed, so no redirects are needed.
       Still to do: Josh preview, Cowork D-042 review, then a single push.
-- [ ] **2026-12-17 (directive D-044 item 1, LOCAL COMMIT ONLY, NOT PUSHED):** 12 free tool and printable
+- [x] **2026-12-17 (directive D-044 item 1; pushed 2026-12-19):** 12 free tool and printable
       pages under `tools/<slug>/index.html` plus a hub `tools/index.html`, and a "Free Tools" nav link on
       `index.html` and `apps.html` (privacy.html not touched). Slugs: sleep-efficiency-calculator (Gap Journal,
       links /sleep-diary/), fluid-limit-converter (GapFluid, + daily fluid log), iou-log (GapOwe; renamed 12-18),

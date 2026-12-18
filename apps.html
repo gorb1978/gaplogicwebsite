@@ -32,6 +32,12 @@
         
         footer { margin-top: 80px; padding: 40px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; color: var(--text-muted); font-size: 0.875rem; }
         @media (max-width: 768px) { .app-header { flex-direction: column; text-align: center; } .features-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+footer .social a { color: inherit; text-decoration: underline; margin: 0 8px; }
+footer .social a:hover { color: var(--text-main); }
+.qr-under { margin-top: 16px; text-align: center; }
+.qr-under img { display: block; width: 122px; height: 122px; margin: 0 auto 6px; padding: 6px; background: #fff; border-radius: 8px; }
+.qr-under span { font-size: 0.85rem; color: var(--text-muted); }
+@media (max-width: 699px) { .qr-under { display: none; } }
     </style>
 </head>
 <body>
@@ -59,7 +65,7 @@
             <div style="text-align: center; margin-bottom: 24px;">
                 <iframe width="560" height="315" src="https://www.youtube.com/embed/x3-u_7c9RuQ" title="GapMed App Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 12px; max-width: 100%;"></iframe>
             </div>
-            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapmed" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a></div>
+            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapmed&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a><div class="qr-under"><img src="tools/qr/gapmed.png" alt="QR code linking to GapMed on Google Play" width="122" height="122"><span>Scan to get it on your phone</span></div></div>
         </section>
 
         <!-- GapCalc -->
@@ -73,7 +79,7 @@
             <div style="text-align: center; margin-bottom: 24px;">
                 <iframe width="560" height="315" src="https://www.youtube.com/embed/YLdAAQJbgto" title="GapCalc App Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 12px; max-width: 100%;"></iframe>
             </div>
-            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapcalc" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a></div>
+            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapcalc&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a><div class="qr-under"><img src="tools/qr/gapcalc.png" alt="QR code linking to GapCalc on Google Play" width="122" height="122"><span>Scan to get it on your phone</span></div></div>
         </section>
 
         <!-- GapRegister -->
@@ -87,7 +93,7 @@
             <div style="text-align: center; margin-bottom: 24px;">
                 <iframe width="560" height="315" src="https://www.youtube.com/embed/dRRpgW-NwmQ" title="GapRegister App Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 12px; max-width: 100%;"></iframe>
             </div>
-            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapregister" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a></div>
+            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapregister&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a><div class="qr-under"><img src="tools/qr/gapregister.png" alt="QR code linking to GapRegister on Google Play" width="122" height="122"><span>Scan to get it on your phone</span></div></div>
         </section>
 
         <!-- Gap Journal -->
@@ -101,7 +107,7 @@
             <div style="text-align: center; margin-bottom: 24px;">
                 <iframe width="560" height="315" src="https://www.youtube.com/embed/Ko6yCz3mwCk" title="GapJournal App Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 12px; max-width: 100%;"></iframe>
             </div>
-            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapjournal" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a></div>
+            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapjournal&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a><div class="qr-under"><img src="tools/qr/gapjournal.png" alt="QR code linking to Gap Journal on Google Play" width="122" height="122"><span>Scan to get it on your phone</span></div></div>
             <p style="text-align: center; margin-top: 16px;"><a href="sleep-diary/" style="color: var(--accent-blue);">Free printable sleep diary (PDF)</a></p>
         </section>
 
@@ -128,7 +134,7 @@
             <div style="text-align: center; margin-bottom: 24px;">
                 <iframe width="560" height="315" src="https://www.youtube.com/embed/ld9KhRUxAlg" title="GapFluid App Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 12px; max-width: 100%;"></iframe>
             </div>
-            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapfluid" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a></div>
+            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapfluid&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a><div class="qr-under"><img src="tools/qr/gapfluid.png" alt="QR code linking to GapFluid on Google Play" width="122" height="122"><span>Scan to get it on your phone</span></div></div>
         </section>
 
         <!-- GapWater -->
@@ -142,7 +148,7 @@
             <div style="text-align: center; margin-bottom: 24px;">
                 <iframe width="560" height="315" src="https://www.youtube.com/embed/8i1codMGG9U" title="GapWater App Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 12px; max-width: 100%;"></iframe>
             </div>
-            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapwater" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a></div>
+            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapwater&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a><div class="qr-under"><img src="tools/qr/gapwater.png" alt="QR code linking to GapWater on Google Play" width="122" height="122"><span>Scan to get it on your phone</span></div></div>
         </section>
 
         <!-- GapSeizure -->
@@ -156,7 +162,7 @@
             <div style="text-align: center; margin-bottom: 24px;">
                 <iframe width="560" height="315" src="https://www.youtube.com/embed/otRRKwbU9vQ" title="GapSeizure App Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 12px; max-width: 100%;"></iframe>
             </div>
-            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapseizure" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a></div>
+            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapseizure&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a><div class="qr-under"><img src="tools/qr/gapseizure.png" alt="QR code linking to GapSeizure on Google Play" width="122" height="122"><span>Scan to get it on your phone</span></div></div>
         </section>
 
         <!-- GapReintro -->
@@ -170,7 +176,7 @@
             <div style="text-align: center; margin-bottom: 24px;">
                 <iframe width="560" height="315" src="https://www.youtube.com/embed/1xp4OlXmwoU" title="GapReintro App Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 12px; max-width: 100%;"></iframe>
             </div>
-            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapreintro" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a></div>
+            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapreintro&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a><div class="qr-under"><img src="tools/qr/gapreintro.png" alt="QR code linking to GapReintro on Google Play" width="122" height="122"><span>Scan to get it on your phone</span></div></div>
         </section>
 
         <!-- GapLock -->
@@ -196,7 +202,7 @@
             <div style="text-align: center; margin-bottom: 24px;">
                 <iframe width="560" height="315" src="https://www.youtube.com/embed/dj8fJ48R3MM" title="GapApprentice App Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 12px; max-width: 100%;"></iframe>
             </div>
-            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapapprentice" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a></div>
+            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapapprentice&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a><div class="qr-under"><img src="tools/qr/gapapprentice.png" alt="QR code linking to GapApprentice on Google Play" width="122" height="122"><span>Scan to get it on your phone</span></div></div>
         </section>
 
         <!-- GapOwe -->
@@ -210,7 +216,7 @@
             <div style="text-align: center; margin-bottom: 24px;">
                 <iframe width="560" height="315" src="https://www.youtube.com/embed/lb7ptZOohkg" title="GapOwe App Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 12px; max-width: 100%;"></iframe>
             </div>
-            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapowe" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a></div>
+            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapowe&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a><div class="qr-under"><img src="tools/qr/gapowe.png" alt="QR code linking to GapOwe on Google Play" width="122" height="122"><span>Scan to get it on your phone</span></div></div>
         </section>
 
         <!-- GapGarage -->
@@ -224,7 +230,7 @@
             <div style="text-align: center; margin-bottom: 24px;">
                 <iframe width="560" height="315" src="https://www.youtube.com/embed/-RsZt4OO3zg" title="GapGarage App Video" frameborder="0" allowfullscreen style="border-radius: 12px; max-width: 100%;"></iframe>
             </div>
-            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapgarage" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a></div>
+            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapgarage&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a><div class="qr-under"><img src="tools/qr/gapgarage.png" alt="QR code linking to GapGarage on Google Play" width="122" height="122"><span>Scan to get it on your phone</span></div></div>
         </section>
 
         <!-- GapIncident -->
@@ -235,7 +241,7 @@
                 <div class="content-box"><h3>Free Features</h3><ul class="feature-list"><li>Unlimited entries in one case, with every field and any past date and time.</li><li>Append-only: a mistake gets a correction entry, linked both ways to the original.</li><li>Numbered and hashed entries, with Check record to re-check them all.</li><li>A plain PDF with every entry in order, pictures inline. Free, every time.</li><li>Up to 10 pictures, kept as they are, and your first evidence package.</li><li>Optional PIN, fingerprint or face lock with a duress PIN. There is no PIN recovery.</li><li>Encrypted backup to a file you choose, protected by a passphrase, and restore.</li><li>Get help: free support lines for the US, Canada, the UK and Australia.</li></ul></div>
                 <div class="content-box"><h3>GapIncident Pro ($3.99)</h3><ul class="feature-list"><li>Multiple cases.</li><li>Unlimited pictures.</li><li>The evidence package after your first: a ZIP with the PDF, every original picture and a file that lets anyone re-check the hashes.</li><li>A single payment, never a subscription.</li></ul></div>
             </div>
-            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapincident" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a></div>
+            <div style="text-align: center;"><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapincident&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">Download on Google Play</a><div class="qr-under"><img src="tools/qr/gapincident.png" alt="QR code linking to GapIncident on Google Play" width="122" height="122"><span>Scan to get it on your phone</span></div></div>
         </section>
 
         <!-- GapNotes -->
@@ -247,6 +253,7 @@
         <footer>
             <p>&copy; 2026 GapLogic, LLC. All rights reserved.</p>
             <p>Contact Administration: support@gaplogicsoftware.com</p>
+            <p class="social"><a href="https://www.youtube.com/channel/UC5NqmhbL1_TgYG2aBCBV3KA" target="_blank" rel="noopener">YouTube</a> <a href="https://www.tiktok.com/@gaplogicsoftware" target="_blank" rel="noopener">TikTok</a> <a href="https://www.instagram.com/gaplogicsoftware/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.pinterest.com/gaplogicsoftware/" target="_blank" rel="noopener">Pinterest</a></p>
         </footer>
     </div>
 </body>

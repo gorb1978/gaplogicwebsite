@@ -78,6 +78,12 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
 .sheet table.chart td:nth-child(3n+1) { text-align: left; }
 .sheet table.chart th.gs, .sheet table.chart td.gs { border-left: 3px double #000; }
 .sheet table.chart tr:first-child th.gs:first-child, .sheet table.chart td.gs:first-child { border-left: 1px solid #555; }
+footer .social a { color: inherit; text-decoration: underline; margin: 0 8px; }
+footer .social a:hover { color: var(--text-main); }
+.qr-under { margin-top: 16px; text-align: center; }
+.qr-under img { display: block; width: 122px; height: 122px; margin: 0 auto 6px; padding: 6px; background: #fff; border-radius: 8px; }
+.qr-under span { font-size: 0.85rem; color: var(--text-muted); }
+@media (max-width: 699px) { .qr-under { display: none; } }
     </style>
 </head>
 <body class="has-sheet">
@@ -145,7 +151,7 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
             <div class="content-box phone-box no-print">
                 <h2>Do this on your phone: GapCalc on Google Play</h2>
                 <p>GapCalc is a calculator with a visual history tape. Its Woodworker Mode (Pro) adds fraction maths, a materials and board-foot calculator, a geometry calculator and a cut list optimizer.</p>
-                <div><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapcalc&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">GapCalc on Google Play</a></div>
+                <div><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapcalc&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">GapCalc on Google Play</a><div class="qr-under"><img src="../qr/gapcalc.png" alt="QR code linking to GapCalc on Google Play" width="122" height="122"><span>Scan to get it on your phone</span></div></div>
             </div>
 
             <p class="note no-print">Check measurements before you cut. This page runs entirely in your browser: what you type is not saved or sent anywhere, and it keeps working offline once loaded. No cookies, no tracking.</p>
@@ -154,6 +160,7 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
         <footer>
             <p>&copy; 2026 GapLogic, LLC. All rights reserved.</p>
             <p>Contact Administration: support@gaplogicsoftware.com</p>
+            <p class="social"><a href="https://www.youtube.com/channel/UC5NqmhbL1_TgYG2aBCBV3KA" target="_blank" rel="noopener">YouTube</a> <a href="https://www.tiktok.com/@gaplogicsoftware" target="_blank" rel="noopener">TikTok</a> <a href="https://www.instagram.com/gaplogicsoftware/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.pinterest.com/gaplogicsoftware/" target="_blank" rel="noopener">Pinterest</a></p>
         </footer>
     </div>
 </body>
