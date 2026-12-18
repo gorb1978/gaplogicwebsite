@@ -55,6 +55,10 @@ table.data th { color: var(--text-main); }
 .sheet .tall td { height: 64px; }
 .sheet .foot { font-size: 0.72rem; margin-top: 8px; color: #333; }
 .sheet .box { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #000; }
+.sheet .qr-foot { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 10px; border-top: 1px solid #999; page-break-inside: avoid; }
+.sheet .qr-foot img { width: 72px; height: 72px; flex: none; }
+.sheet .qr-foot p { margin: 0; font-size: 0.8rem; color: #000; }
+.content-box p.local-note { font-size: 0.9rem; }
 footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; color: var(--text-muted); font-size: 0.875rem; }
 .hub a { color: var(--text-main); }
 @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
@@ -93,6 +97,7 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
 
             <div class="content-box no-print">
                 <h2>Convert</h2>
+                <p class="local-note">Only you can see what you type here. Nothing is saved; refresh to clear.</p>
                 <div class="grid">
                     <label>Amount <input type="number" id="amt" min="0" step="any" value="1500"></label>
                     <label>Unit <select id="unit">
@@ -135,9 +140,10 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
                     </table>
                     <p class="foot">Weight this morning: __________ &nbsp; Blood pressure: __________ &nbsp; Notes: ______________________________________</p>
                     <p class="foot">gaplogicsoftware.com/tools/fluid-limit-converter &middot; For your own records. Not medical advice.</p>
+                    <div class="qr-foot"><img src="../qr/gapfluid.png" alt="QR code linking to GapFluid on Google Play" width="72" height="72"><p>Tired of paper? Log this on your phone: <strong>GapFluid</strong>, free on Google Play.</p></div>
                 </div>
             </div>
-            <div class="no-print" style="text-align: center;"><button type="button" class="btn" onclick="window.print()">Print or save as PDF</button></div>
+            <div class="no-print" style="text-align: center; margin-bottom: 32px;"><button type="button" class="btn" onclick="window.print()">Print or save as PDF</button></div>
 
             <div class="content-box phone-box no-print">
                 <h2>Do this on your phone: GapFluid on Google Play</h2>

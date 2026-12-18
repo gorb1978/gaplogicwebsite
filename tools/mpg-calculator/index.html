@@ -55,6 +55,10 @@ table.data th { color: var(--text-main); }
 .sheet .tall td { height: 64px; }
 .sheet .foot { font-size: 0.72rem; margin-top: 8px; color: #333; }
 .sheet .box { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #000; }
+.sheet .qr-foot { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 10px; border-top: 1px solid #999; page-break-inside: avoid; }
+.sheet .qr-foot img { width: 72px; height: 72px; flex: none; }
+.sheet .qr-foot p { margin: 0; font-size: 0.8rem; color: #000; }
+.content-box p.local-note { font-size: 0.9rem; }
 footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; color: var(--text-muted); font-size: 0.875rem; }
 .hub a { color: var(--text-main); }
 @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
@@ -93,6 +97,7 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
 
             <div class="content-box no-print">
                 <h2>Fuel economy</h2>
+                <p class="local-note">Only you can see what you type here. Nothing is saved; refresh to clear.</p>
                 <div class="grid">
                     <label>Distance unit <select id="du"><option value="mi">miles</option><option value="km">kilometres</option></select></label>
                     <label>Fuel unit <select id="fu"><option value="usg">US gallons</option><option value="ukg">UK (imperial) gallons</option><option value="l">litres</option></select></label>
@@ -135,9 +140,10 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
                         <tbody id="sRows"></tbody>
                     </table>
                     <p class="foot">gaplogicsoftware.com/tools/mpg-calculator &middot; Change at whichever comes first: the distance or the date.</p>
+                    <div class="qr-foot"><img src="../qr/gapgarage.png" alt="QR code linking to GapGarage on Google Play" width="72" height="72"><p>Tired of paper? Log this on your phone: <strong>GapGarage</strong>, free on Google Play.</p></div>
                 </div>
             </div>
-            <div class="no-print" style="text-align: center;"><button type="button" class="btn" onclick="window.print()">Print or save as PDF</button></div>
+            <div class="no-print" style="text-align: center; margin-bottom: 32px;"><button type="button" class="btn" onclick="window.print()">Print or save as PDF</button></div>
 
             <div class="content-box phone-box no-print">
                 <h2>Do this on your phone: GapGarage on Google Play</h2>

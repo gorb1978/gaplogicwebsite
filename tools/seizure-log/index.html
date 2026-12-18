@@ -55,6 +55,10 @@ table.data th { color: var(--text-main); }
 .sheet .tall td { height: 64px; }
 .sheet .foot { font-size: 0.72rem; margin-top: 8px; color: #333; }
 .sheet .box { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #000; }
+.sheet .qr-foot { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 10px; border-top: 1px solid #999; page-break-inside: avoid; }
+.sheet .qr-foot img { width: 72px; height: 72px; flex: none; }
+.sheet .qr-foot p { margin: 0; font-size: 0.8rem; color: #000; }
+.content-box p.local-note { font-size: 0.9rem; }
 footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; color: var(--text-muted); font-size: 0.875rem; }
 .hub a { color: var(--text-main); }
 @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
@@ -93,6 +97,7 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
 
             <div class="content-box no-print">
                 <h2>Fill in the top <small style="font-weight: 400; color: var(--text-muted);">(optional)</small></h2>
+                <p class="local-note">Only you can see what you type here. Nothing is saved; refresh to clear.</p>
                 <div class="grid">
                     <label>Name <input type="text" id="who"></label>
                     <label>Month <input type="month" id="mon"></label>
@@ -108,9 +113,10 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
                         <tbody id="sRows"></tbody>
                     </table>
                     <p class="foot">Triggers to think about: missed dose, poor sleep, stress, illness or fever, alcohol, flashing lights, hormones. gaplogicsoftware.com/tools/seizure-log &middot; Not medical advice.</p>
+                    <div class="qr-foot"><img src="../qr/gapseizure.png" alt="QR code linking to GapSeizure on Google Play" width="72" height="72"><p>Tired of paper? Log this on your phone: <strong>GapSeizure</strong>, free on Google Play.</p></div>
                 </div>
             </div>
-            <div class="no-print" style="text-align: center;"><button type="button" class="btn" onclick="window.print()">Print or save as PDF</button></div>
+            <div class="no-print" style="text-align: center; margin-bottom: 32px;"><button type="button" class="btn" onclick="window.print()">Print or save as PDF</button></div>
 
             <div class="content-box">
                 <h2>What to write in a seizure diary</h2>
@@ -149,7 +155,7 @@ function parseDate(s){if(!s)return null;var p=s.split('-');return new Date(+p[0]
 function dstr(d){return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});}
 function rows(n,cells){var h='';for(var i=0;i<n;i++){h+='<tr>'+new Array(cells+1).join('<td></td>')+'</tr>';}return h;}
 
-$('sRows').innerHTML=rows(9,7);
+$('sRows').innerHTML=rows(7,7);
 function fillTop(){
   $('sWho').textContent=$('who').value.trim()||'____________________';
   var m=$('mon').value;if(m){var p=m.split('-');$('sMon').textContent=new Date(+p[0],+p[1]-1,1).toLocaleDateString(undefined,{year:'numeric',month:'long'});}else $('sMon').textContent='______________';

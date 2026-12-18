@@ -6,14 +6,27 @@ start of a session and update it (mark done / add new items) whenever you touch
 
 ## Open
 
+- [ ] **2026-12-18 (D-044 revisions, LOCAL COMMIT ONLY, NOT PUSHED; Josh previews first):** (1) 32px margin below every
+      "Print or save as PDF" button; (2) "Only you can see what you type here. Nothing is saved; refresh to clear."
+      on every tool with input boxes; (3) print footer (inside the sheet) with a static QR PNG (`tools/qr/<pkg>.png`,
+      generated locally with the node `qrcode` package, same URL as the page's Play button incl. `&listing=website`;
+      if the D-043 listing name changes, regenerate the PNGs) and "Tired of paper? Log this on your phone: <App>, free on
+      Google Play."; (4) board-foot-calculator -> `fraction-decimal-chart` (1/64 chart, board foot formula kept);
+      (5) water-intake-calculator -> `water-intake-tracker` (printable daily tracker, no formula); (6) iou-split-calculator ->
+      `iou-log` (lent/borrowed tables); (7) apprenticeship sheet: supervisor initials column and both signature lines removed;
+      (8) hub, canonical URLs, titles and meta descriptions updated. sleep-efficiency-calculator has no printable sheet
+      (it links the /sleep-diary/ PDF), so it got the privacy line but no QR footer. Printed in headless Edge: every sheet is
+      one page again (check register, seizure log and IOU log had their blank rows trimmed to make room; FODMAP calendar
+      was already 3 pages). The old URLs (/tools/board-foot-calculator/ etc.) were never pushed, so no redirects are needed.
+      Still to do: Josh preview, Cowork D-042 review, then a single push.
 - [ ] **2026-12-17 (directive D-044 item 1, LOCAL COMMIT ONLY, NOT PUSHED):** 12 free tool and printable
       pages under `tools/<slug>/index.html` plus a hub `tools/index.html`, and a "Free Tools" nav link on
       `index.html` and `apps.html` (privacy.html not touched). Slugs: sleep-efficiency-calculator (Gap Journal,
-      links /sleep-diary/), fluid-limit-converter (GapFluid, + daily fluid log), iou-split-calculator (GapOwe),
-      mpg-calculator (GapGarage, + oil change log), board-foot-calculator (GapCalc, + fractions),
+      links /sleep-diary/), fluid-limit-converter (GapFluid, + daily fluid log), iou-log (GapOwe; renamed 12-18),
+      mpg-calculator (GapGarage, + oil change log), fraction-decimal-chart (GapCalc; renamed 12-18),
       fodmap-reintroduction-schedule (GapReintro), medication-schedule (GapMed), seizure-log (GapSeizure),
       incident-log (GapIncident), check-register (GapRegister), apprenticeship-hours-log (GapApprentice),
-      water-intake-calculator (GapWater, same formula as the app's Pro goal calculator: 35 ml/kg + activity +
+      water-intake-tracker (GapWater; renamed 12-18, was a calculator with the same formula as the app's Pro goal calculator: 35 ml/kg + activity +
       climate + pregnancy/breastfeeding, rounded to 50 ml). Plain HTML + inline JS, no external requests, no
       storage, no cookies; printables print to PDF from the browser (landscape where wide; print shows only
       the sheet). Every page was rendered in headless Edge (results checked, one script bug fixed: a function

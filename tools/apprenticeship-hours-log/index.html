@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Printable Apprenticeship Hours Log (Weekly Timesheet for Apprentices) | GapLogic</title>
-    <meta name="description" content="A free printable weekly hours log for trade apprentices: date, hours, work category, job site and supervisor, with totals by category and a signature line.">
+    <meta name="description" content="A free printable weekly hours log for trade apprentices: date, hours, work category, job site and supervisor, with totals by category.">
     <link rel="canonical" href="https://gaplogicsoftware.com/tools/apprenticeship-hours-log/">
     <style>
 :root { --bg-dark: #020617; --bg-card: #0f172a; --text-main: #f8fafc; --text-muted: #94a3b8; --accent-blue: #0ea5e9; --accent-teal: #14b8a6; }
@@ -55,6 +55,10 @@ table.data th { color: var(--text-main); }
 .sheet .tall td { height: 64px; }
 .sheet .foot { font-size: 0.72rem; margin-top: 8px; color: #333; }
 .sheet .box { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #000; }
+.sheet .qr-foot { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 10px; border-top: 1px solid #999; page-break-inside: avoid; }
+.sheet .qr-foot img { width: 72px; height: 72px; flex: none; }
+.sheet .qr-foot p { margin: 0; font-size: 0.8rem; color: #000; }
+.content-box p.local-note { font-size: 0.9rem; }
 footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; color: var(--text-muted); font-size: 0.875rem; }
 .hub a { color: var(--text-main); }
 @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
@@ -93,6 +97,7 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
 
             <div class="content-box no-print">
                 <h2>Fill in the top <small style="font-weight: 400; color: var(--text-muted);">(optional)</small></h2>
+                <p class="local-note">Only you can see what you type here. Nothing is saved; refresh to clear.</p>
                 <div class="grid">
                     <label>Apprentice name <input type="text" id="who"></label>
                     <label>Trade <input type="text" id="trade" placeholder="e.g. Electrician"></label>
@@ -108,22 +113,22 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
                     <h2>Apprenticeship hours log</h2>
                     <div class="meta"><span>Name: <b id="sWho">________________</b></span><span>Trade: <b id="sTrade">____________</b></span><span>Employer / program: <b id="sEmp">________________</b></span><span id="sWeek">Week of ____________</span></div>
                     <table>
-                        <thead><tr><th style="width: 12%;">Date</th><th style="width: 7%;">Hours</th><th style="width: 17%;">Work category</th><th style="width: 16%;">Job site</th><th style="width: 14%;">Supervisor</th><th>What I did</th><th style="width: 9%;">Supervisor initials</th></tr></thead>
+                        <thead><tr><th style="width: 12%;">Date</th><th style="width: 7%;">Hours</th><th style="width: 17%;">Work category</th><th style="width: 16%;">Job site</th><th style="width: 14%;">Supervisor</th><th>What I did</th></tr></thead>
                         <tbody id="sRows"></tbody>
                     </table>
                     <table style="margin-top: 10px; width: auto;"><tbody><tr id="sCats"></tr></tbody></table>
-                    <p class="foot" style="margin-top: 14px;">Apprentice signature: ____________________ Date: ________ &nbsp;&nbsp; Supervisor signature (if your program asks for one): ____________________ Date: ________</p>
                     <p class="foot">gaplogicsoftware.com/tools/apprenticeship-hours-log</p>
+                    <div class="qr-foot"><img src="../qr/gapapprentice.png" alt="QR code linking to GapApprentice on Google Play" width="72" height="72"><p>Tired of paper? Log this on your phone: <strong>GapApprentice</strong>, free on Google Play.</p></div>
                 </div>
             </div>
-            <div class="no-print" style="text-align: center;"><button type="button" class="btn" onclick="window.print()">Print or save as PDF</button></div>
+            <div class="no-print" style="text-align: center; margin-bottom: 32px;"><button type="button" class="btn" onclick="window.print()">Print or save as PDF</button></div>
 
             <div class="content-box">
                 <h2>How to log apprenticeship hours</h2>
                 <ul>
                     <li><strong>Write hours down the same day.</strong> Rebuilding a month from memory is where hours get lost.</li>
                     <li><strong>Use your program's categories.</strong> Many programs track on-the-job hours by type of work, plus classroom hours. Copy the category names from your program's list so totals add up the way they count them.</li>
-                    <li><strong>Note the job site and supervisor</strong> for every entry, and get initials while the week is fresh.</li>
+                    <li><strong>Note the job site and supervisor</strong> for every entry, while the week is fresh.</li>
                     <li><strong>Total each week by category</strong> and keep a running total, so you can see how far you are from each requirement.</li>
                     <li><strong>Keep copies.</strong> Photograph or scan each sheet.</li>
                 </ul>
@@ -157,8 +162,8 @@ function rows(n,cells){var h='';for(var i=0;i<n;i++){h+='<tr>'+new Array(cells+1
 
 function build(){
   var s=parseDate($('start').value),h='';
-  for(var i=0;i<7;i++){h+='<tr><td>'+(s?dstr(addDays(s,i)):'')+'</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>';}
-  h+=rows(4,7)+'<tr><th>Week total</th><td></td><td colspan="5"></td></tr>';
+  for(var i=0;i<7;i++){h+='<tr><td>'+(s?dstr(addDays(s,i)):'')+'</td><td></td><td></td><td></td><td></td><td></td></tr>';}
+  h+=rows(4,6)+'<tr><th>Week total</th><td></td><td colspan="4"></td></tr>';
   $('sRows').innerHTML=h;
   var c=$('cats').value.split(',').map(function(x){return x.trim();}).filter(Boolean),r='<th>Hours by category</th>';
   c.forEach(function(x){r+='<td style="min-width: 110px;">'+esc(x)+': ______</td>';});

@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daily Water Intake Calculator: How Much Water Should I Drink? | GapLogic</title>
-    <meta name="description" content="Free daily water intake calculator: a starting-point goal from your body weight, activity level and climate, shown in ml, litres, fluid ounces and cups.">
-    <link rel="canonical" href="https://gaplogicsoftware.com/tools/water-intake-calculator/">
+    <title>Printable IOU Log (Money Lent and Borrowed) | GapLogic</title>
+    <meta name="description" content="A free printable IOU log with a Money I lent table and a Money I borrowed table: date, person, what for, amount, paid back and still owed.">
+    <link rel="canonical" href="https://gaplogicsoftware.com/tools/iou-log/">
     <style>
 :root { --bg-dark: #020617; --bg-card: #0f172a; --text-main: #f8fafc; --text-muted: #94a3b8; --accent-blue: #0ea5e9; --accent-teal: #14b8a6; }
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -55,6 +55,10 @@ table.data th { color: var(--text-main); }
 .sheet .tall td { height: 64px; }
 .sheet .foot { font-size: 0.72rem; margin-top: 8px; color: #333; }
 .sheet .box { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #000; }
+.sheet .qr-foot { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 10px; border-top: 1px solid #999; page-break-inside: avoid; }
+.sheet .qr-foot img { width: 72px; height: 72px; flex: none; }
+.sheet .qr-foot p { margin: 0; font-size: 0.8rem; color: #000; }
+.content-box p.local-note { font-size: 0.9rem; }
 footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; color: var(--text-muted); font-size: 0.875rem; }
 .hub a { color: var(--text-main); }
 @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
@@ -69,10 +73,10 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
   .content-box, .result { background: #fff !important; border: 1px solid #999; }
   .content-box h2, .content-box h3, .content-box p, .content-box li, .content-box strong, label, .result p { color: #000 !important; }
 }
-@media print { @page { margin: 12mm; } }
+@media print { @page { size: landscape; margin: 10mm; } }
     </style>
 </head>
-<body>
+<body class="has-sheet">
     <div class="container">
         <nav>
             <a href="../../index.html" class="logo"><img src="../../splash_logo.png" alt="GapLogic Software Studio Logo"></a>
@@ -85,54 +89,49 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
         </nav>
 
         <section class="page-header no-print">
-            <h1>Daily water intake calculator</h1>
-            <p>Get a starting-point daily water goal from your weight, how active you are and how hot it is where you live.</p>
+            <h1>Printable IOU log</h1>
+            <p>Print a simple log of money you have lent and money you have borrowed, with a column for what has been paid back and what is still owed.</p>
         </section>
 
         <main class="tool">
 
-            <div class="content-box no-print">
-                <h2>Your details</h2>
-                <div class="grid">
-                    <label>Body weight <input type="number" id="wt" min="1" step="any" value="160"></label>
-                    <label>Unit <select id="wu"><option value="lb">pounds (lb)</option><option value="kg">kilograms (kg)</option></select></label>
-                    <label>Activity <select id="act">
-                        <option value="0">Sedentary (desk job, little exercise)</option>
-                        <option value="350" selected>Moderate (light exercise 1-3 times a week)</option>
-                        <option value="700">Active (exercise 4-5 times a week)</option>
-                        <option value="1050">Very active (daily intense exercise)</option>
-                    </select></label>
-                    <label>Climate <select id="cli">
-                        <option value="0">Temperate (mild)</option>
-                        <option value="300">Hot (warm summer or tropical)</option>
-                        <option value="500">Very hot (extreme heat or high humidity)</option>
-                    </select></label>
-                    <label class="check"><input type="checkbox" id="preg">Pregnant</label>
-                    <label class="check"><input type="checkbox" id="bf">Breastfeeding</label>
+            <div class="sheet-wrap">
+                <div class="sheet" id="sheet">
+                    <h2>IOU log</h2>
+                    <h3 style="margin: 10px 0 4px; font-size: 1rem; color: #000;">Money I lent</h3>
+                    <table>
+                        <thead><tr><th style="width: 11%;">Date</th><th style="width: 20%;">Person (who owes me)</th><th>What for</th><th style="width: 12%;">Amount</th><th style="width: 15%;">Paid back (date)</th><th style="width: 12%;">Still owed</th></tr></thead>
+                        <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th colspan="3" style="text-align: right;">Totals</th><td></td><td></td><td></td></tr></tbody>
+                    </table>
+                    <h3 style="margin: 10px 0 4px; font-size: 1rem; color: #000;">Money I borrowed</h3>
+                    <table>
+                        <thead><tr><th style="width: 11%;">Date</th><th style="width: 20%;">Person (who I owe)</th><th>What for</th><th style="width: 12%;">Amount</th><th style="width: 15%;">Paid back (date)</th><th style="width: 12%;">Still owed</th></tr></thead>
+                        <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th colspan="3" style="text-align: right;">Totals</th><td></td><td></td><td></td></tr></tbody>
+                    </table>
+                    <p class="foot">Enter part-payments in the paid back column and update what is still owed. A personal record, not a legal contract. gaplogicsoftware.com/tools/iou-log</p>
+                    <div class="qr-foot"><img src="../qr/gapowe.png" alt="QR code linking to GapOwe on Google Play" width="72" height="72"><p>Tired of paper? Log this on your phone: <strong>GapOwe</strong>, free on Google Play.</p></div>
                 </div>
-                <div id="out" class="result" aria-live="polite"></div>
             </div>
+            <div class="no-print" style="text-align: center; margin-bottom: 32px;"><button type="button" class="btn" onclick="window.print()">Print or save as PDF</button></div>
 
             <div class="content-box">
-                <h2>How this water goal is worked out</h2>
+                <h2>Keeping track of money lent and borrowed</h2>
                 <ol>
-                    <li>Start from body weight: 35 ml per kg (about half an ounce per pound).</li>
-                    <li>Add for activity: 350 ml for moderate, 700 ml for active, 1,050 ml for very active.</li>
-                    <li>Add for climate: 300 ml for hot, 500 ml for very hot.</li>
-                    <li>Add 300 ml if pregnant and 500 ml if breastfeeding.</li>
-                    <li>Round to the nearest 50 ml.</li>
+                    <li>Write it down the same day, with the date, the person and the amount.</li>
+                    <li>Note what it was for and, if you agreed one, when it should be paid back.</li>
+                    <li>Record every part-payment as it happens and update the amount still owed.</li>
+                    <li>Total each table now and then. For one person, what you lent them minus what you borrowed from them shows who owes whom.</li>
+                    <li>If you're not sure about a figure, show the log to the other person and agree it.</li>
                 </ol>
-                <p>Example: 160 lb is about 72.6 kg. 72.6 &times; 35 = 2,540 ml, plus 350 ml for moderate activity = 2,890 ml, rounded to 2,900 ml (about 98 fl oz, or 12 cups).</p>
-                <p>Treat the number as a starting point, not a rule. Other drinks and food count towards it too. Spread it across the day rather than drinking it all at once, and drink more on hot days or when you sweat a lot.</p>
             </div>
 
             <div class="content-box phone-box no-print">
-                <h2>Do this on your phone: GapWater on Google Play</h2>
-                <p>GapWater logs water in a tap with a progress ring and a daily streak, and counts coffee, tea and other drinks with their own hydration values. Its Pro goal calculator uses the same method as this page and sets the goal for you.</p>
-                <div><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapwater&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">GapWater on Google Play</a></div>
+                <h2>Do this on your phone: GapOwe on Google Play</h2>
+                <p>GapOwe keeps track of money lent and borrowed, in both directions, with partial repayments, a running balance for each person, due-date reminders and a ready-to-send "pay me back" message you can edit. It doesn't move, lend or request money.</p>
+                <div><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapowe&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">GapOwe on Google Play</a></div>
             </div>
 
-            <p class="note no-print">A general starting point, not medical advice. If a doctor has given you a fluid limit (for example for kidney or heart conditions), follow that instead. This page runs entirely in your browser: what you type is not saved or sent anywhere, and it keeps working offline once loaded. No cookies, no tracking.</p>
+            <p class="note no-print">A personal record only. Neither this page nor GapOwe moves, lends or requests money, and a log is not a legal contract. This page runs entirely in your browser: what you type is not saved or sent anywhere, and it keeps working offline once loaded. No cookies, no tracking.</p>
         </main>
 
         <footer>
@@ -140,28 +139,5 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
             <p>Contact Administration: support@gaplogicsoftware.com</p>
         </footer>
     </div>
-    <script>
-function $(id){return document.getElementById(id);}
-function v(id){var x=parseFloat($(id).value);return isNaN(x)?null:x;}
-function fmt(n,d){return Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});}
-function hm(m){m=Math.round(m);return Math.floor(m/60)+' h '+(m%60)+' min';}
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function addDays(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
-function parseDate(s){if(!s)return null;var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
-function dstr(d){return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});}
-function rows(n,cells){var h='';for(var i=0;i<n;i++){h+='<tr>'+new Array(cells+1).join('<td></td>')+'</tr>';}return h;}
-
-function calc(){
-  var w=v('wt'),o=$('out');
-  if(w===null||w<=0){o.innerHTML='<p class="error">Enter your weight.</p>';return;}
-  var kg=$('wu').value==='lb'?w*0.453592:w;
-  if(kg<20||kg>300){o.innerHTML='<p class="error">Check the weight and unit.</p>';return;}
-  var ml=kg*35+(+$('act').value)+(+$('cli').value)+($('preg').checked?300:0)+($('bf').checked?500:0);
-  ml=Math.round(ml/50)*50;
-  o.innerHTML='<p class="big">'+fmt(ml,0)+' ml a day</p><p>'+fmt(ml/1000,2)+' L &middot; '+fmt(ml/29.5735,0)+' US fl oz &middot; about '+fmt(ml/236.588,1)+' cups (8 oz)</p>';
-}
-['wt','wu','act','cli','preg','bf'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
-calc();
-    </script>
 </body>
 </html>

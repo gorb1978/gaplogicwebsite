@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraction to decimal chart and board foot formula | GapLogic</title>
+    <meta name="description" content="A free printable fraction to decimal to millimetre chart in 1/64 inch steps up to 1 inch, plus the board foot formula (thickness x width x length / 12) with a worked example.">
+    <link rel="canonical" href="https://gaplogicsoftware.com/tools/fraction-decimal-chart/">
+    <style>
+:root { --bg-dark: #020617; --bg-card: #0f172a; --text-main: #f8fafc; --text-muted: #94a3b8; --accent-blue: #0ea5e9; --accent-teal: #14b8a6; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 32px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+.logo img { height: 48px; width: auto; object-fit: contain; }
+.nav-links a { color: var(--text-muted); text-decoration: none; margin-left: 32px; font-weight: 500; }
+.nav-links a:hover, .nav-links a.active { color: var(--text-main); }
+.page-header { padding: 48px 0 24px; text-align: center; }
+.page-header p { color: var(--text-muted); max-width: 720px; margin: 12px auto 0; }
+.tool { max-width: 820px; margin: 0 auto; }
+.content-box { background: var(--bg-card); padding: 28px; border-radius: 20px; margin-bottom: 24px; }
+.content-box h2 { margin-bottom: 12px; font-size: 1.35rem; }
+.content-box h3 { margin: 16px 0 8px; font-size: 1.05rem; }
+.content-box p, .content-box li { color: var(--text-muted); margin-bottom: 10px; }
+.content-box ul, .content-box ol { padding-left: 22px; margin-bottom: 10px; }
+.content-box strong { color: var(--text-main); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+label { display: block; font-size: 0.9rem; color: var(--text-main); font-weight: 600; }
+label small { color: var(--text-muted); font-weight: 400; }
+input, select, textarea { width: 100%; margin-top: 4px; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #020617; color: var(--text-main); font-size: 1rem; }
+input[type=checkbox] { width: auto; margin-right: 8px; }
+.check { display: flex; align-items: center; font-weight: 500; }
+.btn { display: inline-block; background: var(--text-main); color: var(--bg-dark); padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; margin-top: 16px; border: 0; cursor: pointer; font-size: 1rem; }
+.btn.secondary { background: transparent; color: var(--text-main); border: 1px solid #475569; }
+.result { margin-top: 18px; padding: 16px 18px; border-radius: 12px; background: rgba(20, 184, 166, 0.12); border: 1px solid rgba(20, 184, 166, 0.4); }
+.result p { color: var(--text-main); margin-bottom: 4px; }
+.result .big { font-size: 1.6rem; font-weight: 800; }
+.error { color: #fca5a5 !important; }
+table.data { width: 100%; border-collapse: collapse; margin-top: 8px; }
+table.data th, table.data td { border-bottom: 1px solid #1e293b; padding: 6px 8px; text-align: left; color: var(--text-muted); }
+table.data th { color: var(--text-main); }
+.row-inputs { display: grid; gap: 8px; margin-bottom: 8px; }
+.phone-box { text-align: center; border: 1px solid rgba(14, 165, 233, 0.45); }
+.phone-box p { max-width: 640px; margin-left: auto; margin-right: auto; }
+.note { font-size: 0.875rem; text-align: center; color: var(--text-muted); margin: 8px auto 24px; max-width: 720px; }
+.sheet-wrap { overflow-x: auto; margin-bottom: 24px; }
+.sheet { background: #fff; color: #000; padding: 28px; border-radius: 8px; min-width: 720px; }
+.sheet h2 { font-size: 1.3rem; margin-bottom: 6px; color: #000; }
+.sheet .meta { display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 0.85rem; margin-bottom: 10px; }
+.sheet .meta span { white-space: nowrap; }
+.sheet table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.sheet th, .sheet td { border: 1px solid #555; padding: 4px 6px; text-align: left; vertical-align: top; color: #000; }
+.sheet th { background: #e2e8f0; }
+.sheet td { height: 30px; }
+.sheet .tall td { height: 64px; }
+.sheet .foot { font-size: 0.72rem; margin-top: 8px; color: #333; }
+.sheet .box { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #000; }
+.sheet .qr-foot { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 10px; border-top: 1px solid #999; page-break-inside: avoid; }
+.sheet .qr-foot img { width: 72px; height: 72px; flex: none; }
+.sheet .qr-foot p { margin: 0; font-size: 0.8rem; color: #000; }
+.content-box p.local-note { font-size: 0.9rem; }
+footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; color: var(--text-muted); font-size: 0.875rem; }
+.hub a { color: var(--text-main); }
+@media (max-width: 768px) { .grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+@media print {
+  body { background: #fff; color: #000; }
+  .no-print, nav, footer { display: none !important; }
+  .container, .tool { max-width: none; padding: 0; margin: 0; }
+  .sheet-wrap { overflow: visible; margin: 0; }
+  .sheet { padding: 0; min-width: 0; border-radius: 0; }
+  .sheet tr { page-break-inside: avoid; }
+  .has-sheet .tool > *:not(.sheet-wrap) { display: none !important; }
+  .content-box, .result { background: #fff !important; border: 1px solid #999; }
+  .content-box h2, .content-box h3, .content-box p, .content-box li, .content-box strong, label, .result p { color: #000 !important; }
+}
+@media print { @page { margin: 12mm; } }
+.sheet table.chart td { height: 26px; text-align: right; }
+.sheet table.chart td:nth-child(3n+1) { text-align: left; }
+.sheet table.chart th.gs, .sheet table.chart td.gs { border-left: 3px double #000; }
+.sheet table.chart tr:first-child th.gs:first-child, .sheet table.chart td.gs:first-child { border-left: 1px solid #555; }
+    </style>
+</head>
+<body class="has-sheet">
+    <div class="container">
+        <nav>
+            <a href="../../index.html" class="logo"><img src="../../splash_logo.png" alt="GapLogic Software Studio Logo"></a>
+            <div class="nav-links">
+                <a href="../../index.html">Home</a>
+                <a href="../../apps.html">Applications</a>
+                <a href="../index.html">Free Tools</a>
+                <a href="../../privacy.html">Privacy Policy</a>
+            </div>
+        </nav>
+
+        <section class="page-header no-print">
+            <h1>Fraction to decimal chart and board foot formula</h1>
+            <p>Print a fraction to decimal to millimetre chart in 1/64 inch steps up to 1 inch, and see how board feet are worked out.</p>
+        </section>
+
+        <main class="tool">
+
+            <div class="sheet-wrap">
+                <div class="sheet" id="sheet">
+                    <h2>Fraction to decimal to mm chart</h2>
+                    <table class="chart">
+                        <thead><tr><th class="gs">Fraction (in)</th><th>Decimal (in)</th><th>mm</th><th class="gs">Fraction (in)</th><th>Decimal (in)</th><th>mm</th><th class="gs">Fraction (in)</th><th>Decimal (in)</th><th>mm</th><th class="gs">Fraction (in)</th><th>Decimal (in)</th><th>mm</th></tr></thead>
+                        <tbody>
+<tr><td class="gs"><b>1/64</b></td><td>0.015625</td><td>0.40</td><td class="gs"><b>17/64</b></td><td>0.265625</td><td>6.75</td><td class="gs"><b>33/64</b></td><td>0.515625</td><td>13.10</td><td class="gs"><b>49/64</b></td><td>0.765625</td><td>19.45</td></tr>
+<tr><td class="gs"><b>1/32</b></td><td>0.03125</td><td>0.79</td><td class="gs"><b>9/32</b></td><td>0.28125</td><td>7.14</td><td class="gs"><b>17/32</b></td><td>0.53125</td><td>13.49</td><td class="gs"><b>25/32</b></td><td>0.78125</td><td>19.84</td></tr>
+<tr><td class="gs"><b>3/64</b></td><td>0.046875</td><td>1.19</td><td class="gs"><b>19/64</b></td><td>0.296875</td><td>7.54</td><td class="gs"><b>35/64</b></td><td>0.546875</td><td>13.89</td><td class="gs"><b>51/64</b></td><td>0.796875</td><td>20.24</td></tr>
+<tr><td class="gs"><b>1/16</b></td><td>0.0625</td><td>1.59</td><td class="gs"><b>5/16</b></td><td>0.3125</td><td>7.94</td><td class="gs"><b>9/16</b></td><td>0.5625</td><td>14.29</td><td class="gs"><b>13/16</b></td><td>0.8125</td><td>20.64</td></tr>
+<tr><td class="gs"><b>5/64</b></td><td>0.078125</td><td>1.98</td><td class="gs"><b>21/64</b></td><td>0.328125</td><td>8.33</td><td class="gs"><b>37/64</b></td><td>0.578125</td><td>14.68</td><td class="gs"><b>53/64</b></td><td>0.828125</td><td>21.03</td></tr>
+<tr><td class="gs"><b>3/32</b></td><td>0.09375</td><td>2.38</td><td class="gs"><b>11/32</b></td><td>0.34375</td><td>8.73</td><td class="gs"><b>19/32</b></td><td>0.59375</td><td>15.08</td><td class="gs"><b>27/32</b></td><td>0.84375</td><td>21.43</td></tr>
+<tr><td class="gs"><b>7/64</b></td><td>0.109375</td><td>2.78</td><td class="gs"><b>23/64</b></td><td>0.359375</td><td>9.13</td><td class="gs"><b>39/64</b></td><td>0.609375</td><td>15.48</td><td class="gs"><b>55/64</b></td><td>0.859375</td><td>21.83</td></tr>
+<tr><td class="gs"><b>1/8</b></td><td>0.125</td><td>3.17</td><td class="gs"><b>3/8</b></td><td>0.375</td><td>9.52</td><td class="gs"><b>5/8</b></td><td>0.625</td><td>15.88</td><td class="gs"><b>7/8</b></td><td>0.875</td><td>22.22</td></tr>
+<tr><td class="gs"><b>9/64</b></td><td>0.140625</td><td>3.57</td><td class="gs"><b>25/64</b></td><td>0.390625</td><td>9.92</td><td class="gs"><b>41/64</b></td><td>0.640625</td><td>16.27</td><td class="gs"><b>57/64</b></td><td>0.890625</td><td>22.62</td></tr>
+<tr><td class="gs"><b>5/32</b></td><td>0.15625</td><td>3.97</td><td class="gs"><b>13/32</b></td><td>0.40625</td><td>10.32</td><td class="gs"><b>21/32</b></td><td>0.65625</td><td>16.67</td><td class="gs"><b>29/32</b></td><td>0.90625</td><td>23.02</td></tr>
+<tr><td class="gs"><b>11/64</b></td><td>0.171875</td><td>4.37</td><td class="gs"><b>27/64</b></td><td>0.421875</td><td>10.72</td><td class="gs"><b>43/64</b></td><td>0.671875</td><td>17.07</td><td class="gs"><b>59/64</b></td><td>0.921875</td><td>23.42</td></tr>
+<tr><td class="gs"><b>3/16</b></td><td>0.1875</td><td>4.76</td><td class="gs"><b>7/16</b></td><td>0.4375</td><td>11.11</td><td class="gs"><b>11/16</b></td><td>0.6875</td><td>17.46</td><td class="gs"><b>15/16</b></td><td>0.9375</td><td>23.81</td></tr>
+<tr><td class="gs"><b>13/64</b></td><td>0.203125</td><td>5.16</td><td class="gs"><b>29/64</b></td><td>0.453125</td><td>11.51</td><td class="gs"><b>45/64</b></td><td>0.703125</td><td>17.86</td><td class="gs"><b>61/64</b></td><td>0.953125</td><td>24.21</td></tr>
+<tr><td class="gs"><b>7/32</b></td><td>0.21875</td><td>5.56</td><td class="gs"><b>15/32</b></td><td>0.46875</td><td>11.91</td><td class="gs"><b>23/32</b></td><td>0.71875</td><td>18.26</td><td class="gs"><b>31/32</b></td><td>0.96875</td><td>24.61</td></tr>
+<tr><td class="gs"><b>15/64</b></td><td>0.234375</td><td>5.95</td><td class="gs"><b>31/64</b></td><td>0.484375</td><td>12.30</td><td class="gs"><b>47/64</b></td><td>0.734375</td><td>18.65</td><td class="gs"><b>63/64</b></td><td>0.984375</td><td>25.00</td></tr>
+<tr><td class="gs"><b>1/4</b></td><td>0.250</td><td>6.35</td><td class="gs"><b>1/2</b></td><td>0.500</td><td>12.70</td><td class="gs"><b>3/4</b></td><td>0.750</td><td>19.05</td><td class="gs"><b>1</b></td><td>1.000</td><td>25.40</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="foot">1/64 inch steps up to 1 inch. 1 inch = 25.4 mm exactly; millimetres are rounded to 0.01. gaplogicsoftware.com/tools/fraction-decimal-chart</p>
+                    <div class="qr-foot"><img src="../qr/gapcalc.png" alt="QR code linking to GapCalc on Google Play" width="72" height="72"><p>Tired of paper? Log this on your phone: <strong>GapCalc</strong>, free on Google Play.</p></div>
+                </div>
+            </div>
+            <div class="no-print" style="text-align: center; margin-bottom: 32px;"><button type="button" class="btn" onclick="window.print()">Print or save as PDF</button></div>
+
+            <div class="content-box">
+                <h2>Using the chart</h2>
+                <p>To turn a fraction of an inch into a decimal, divide the top number by the bottom one: 3/8 = 3 &divide; 8 = 0.375. For a measurement like 2 3/8, keep the whole inches and add the decimal: 2.375. Multiply by 25.4 for millimetres.</p>
+            </div>
+
+            <div class="content-box">
+                <h2>How to calculate board feet</h2>
+                <p>A board foot is 144 cubic inches of wood: a piece 1 inch thick, 12 inches wide and 1 foot long.</p>
+                <p><strong>Board feet = thickness (in) &times; width (in) &times; length (ft) &divide; 12</strong>. With the length in inches, divide by 144 instead.</p>
+                <p>Example: five boards 1&Prime; &times; 6&Prime; &times; 8 ft = 1 &times; 6 &times; 8 &divide; 12 = 4 board feet each, 20 board feet in all.</p>
+                <p>Hardwood is usually sold by rough (nominal) thickness in quarters: 4/4 is 1 inch, 5/4 is 1 1/4 inches, 8/4 is 2 inches. Use the rough size you pay for, not the planed size. Buy 15 to 20% extra for waste and defects.</p>
+            </div>
+
+            <div class="content-box phone-box no-print">
+                <h2>Do this on your phone: GapCalc on Google Play</h2>
+                <p>GapCalc is a calculator with a visual history tape. Its Woodworker Mode (Pro) adds fraction maths, a materials and board-foot calculator, a geometry calculator and a cut list optimizer.</p>
+                <div><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapcalc&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">GapCalc on Google Play</a></div>
+            </div>
+
+            <p class="note no-print">Check measurements before you cut. This page runs entirely in your browser: what you type is not saved or sent anywhere, and it keeps working offline once loaded. No cookies, no tracking.</p>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 GapLogic, LLC. All rights reserved.</p>
+            <p>Contact Administration: support@gaplogicsoftware.com</p>
+        </footer>
+    </div>
+</body>
+</html>

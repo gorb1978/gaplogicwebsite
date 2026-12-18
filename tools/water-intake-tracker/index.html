@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Board Foot Calculator and Fraction Calculator for Woodworking | GapLogic</title>
-    <meta name="description" content="Free board foot calculator (thickness x width x length / 12) that takes fractions like 1 3/4, plus a fraction calculator that rounds to the nearest 1/16 inch.">
-    <link rel="canonical" href="https://gaplogicsoftware.com/tools/board-foot-calculator/">
+    <title>Printable Water Intake Tracker | GapLogic</title>
+    <meta name="description" content="A free printable daily water intake tracker: tick off 8 glasses or a number you choose, with a notes line. General information, not medical advice.">
+    <link rel="canonical" href="https://gaplogicsoftware.com/tools/water-intake-tracker/">
     <style>
 :root { --bg-dark: #020617; --bg-card: #0f172a; --text-main: #f8fafc; --text-muted: #94a3b8; --accent-blue: #0ea5e9; --accent-teal: #14b8a6; }
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -55,6 +55,10 @@ table.data th { color: var(--text-main); }
 .sheet .tall td { height: 64px; }
 .sheet .foot { font-size: 0.72rem; margin-top: 8px; color: #333; }
 .sheet .box { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #000; }
+.sheet .qr-foot { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 10px; border-top: 1px solid #999; page-break-inside: avoid; }
+.sheet .qr-foot img { width: 72px; height: 72px; flex: none; }
+.sheet .qr-foot p { margin: 0; font-size: 0.8rem; color: #000; }
+.content-box p.local-note { font-size: 0.9rem; }
 footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; color: var(--text-muted); font-size: 0.875rem; }
 .hub a { color: var(--text-main); }
 @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
@@ -70,9 +74,13 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
   .content-box h2, .content-box h3, .content-box p, .content-box li, .content-box strong, label, .result p { color: #000 !important; }
 }
 @media print { @page { margin: 12mm; } }
+.sheet .glasses { display: flex; flex-wrap: wrap; gap: 16px; margin: 18px 0; }
+.sheet .glass { text-align: center; font-size: 0.8rem; font-weight: 700; }
+.sheet .glass i { display: block; width: 46px; height: 58px; border: 2px solid #000; border-radius: 0 0 12px 12px; margin: 0 auto 4px; }
+.sheet .line { border-bottom: 1px solid #555; height: 32px; }
     </style>
 </head>
-<body>
+<body class="has-sheet">
     <div class="container">
         <nav>
             <a href="../../index.html" class="logo"><img src="../../splash_logo.png" alt="GapLogic Software Studio Logo"></a>
@@ -85,50 +93,49 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
         </nav>
 
         <section class="page-header no-print">
-            <h1>Board foot and fraction calculator</h1>
-            <p>Work out board feet and cost for a lumber order, and add, subtract, multiply or divide inch fractions. Type fractions as 3/4 or 1 3/4.</p>
+            <h1>Printable water intake tracker</h1>
+            <p>Print a one-page daily tracker with a box for each glass of water, a notes line, and room for the date. Choose how many glasses to tick.</p>
         </section>
 
         <main class="tool">
 
             <div class="content-box no-print">
-                <h2>Board feet</h2>
+                <h2>Set up your tracker</h2>
+                <p class="local-note">Only you can see what you type here. Nothing is saved; refresh to clear.</p>
                 <div class="grid">
-                    <label>Thickness (inches) <input type="text" id="t" value="1"></label>
-                    <label>Width (inches) <input type="text" id="w" value="6"></label>
-                    <label>Length <input type="text" id="l" value="8"></label>
-                    <label>Length unit <select id="lu"><option value="ft">feet</option><option value="in">inches</option></select></label>
-                    <label>How many boards <input type="number" id="q" min="1" value="5"></label>
-                    <label>Price per board foot <small>(optional)</small> <input type="number" id="pr" min="0" step="0.01"></label>
+                    <label>Glasses to tick <small>(1 to 24)</small> <input type="number" id="n" min="1" max="24" step="1" value="8"></label>
+                    <label>Glass size <small>(optional, printed on the sheet)</small> <input type="text" id="gs" placeholder="e.g. 250 ml or 8 oz"></label>
                 </div>
-                <div id="out1" class="result" aria-live="polite"></div>
             </div>
 
-            <div class="content-box no-print">
-                <h2>Fraction calculator</h2>
-                <div class="grid" style="grid-template-columns: 2fr 1fr 2fr;">
-                    <label>First <input type="text" id="a" value="2 3/8"></label>
-                    <label>Operation <select id="op"><option value="+">+</option><option value="-">&minus;</option><option value="*">&times;</option><option value="/">&divide;</option></select></label>
-                    <label>Second <input type="text" id="b" value="1 11/16"></label>
+            <div class="sheet-wrap">
+                <div class="sheet" id="sheet">
+                    <h2>Daily water tracker</h2>
+                    <div class="meta"><span>Date: ____________________</span><span id="sSize"></span></div>
+                    <p style="font-size: 0.85rem;">Tick a box each time you finish a glass.</p>
+                    <div class="glasses" id="sGlasses"></div>
+                    <p style="font-size: 0.85rem; margin-top: 8px;"><b>Notes</b> (drinks, how you felt, anything to remember)</p>
+                    <div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div>
+                    <p class="foot">For your own records. Not medical advice. gaplogicsoftware.com/tools/water-intake-tracker</p>
+                    <div class="qr-foot"><img src="../qr/gapwater.png" alt="QR code linking to GapWater on Google Play" width="72" height="72"><p>Tired of paper? Log this on your phone: <strong>GapWater</strong>, free on Google Play.</p></div>
                 </div>
-                <div id="out2" class="result" aria-live="polite"></div>
             </div>
+            <div class="no-print" style="text-align: center; margin-bottom: 32px;"><button type="button" class="btn" onclick="window.print()">Print or save as PDF</button></div>
 
             <div class="content-box">
-                <h2>How to calculate board feet</h2>
-                <p>A board foot is 144 cubic inches of wood: a piece 1 inch thick, 12 inches wide and 1 foot long.</p>
-                <p><strong>Board feet = thickness (in) &times; width (in) &times; length (ft) &divide; 12</strong>. With the length in inches, divide by 144 instead.</p>
-                <p>Example: five boards 1&Prime; &times; 6&Prime; &times; 8 ft = 1 &times; 6 &times; 8 &divide; 12 = 4 board feet each, 20 board feet in all.</p>
-                <p>Hardwood is usually sold by rough (nominal) thickness in quarters: 4/4 is 1 inch, 5/4 is 1 1/4 inches, 8/4 is 2 inches. Use the rough size you pay for, not the planed size. Buy 15 to 20% extra for waste and defects.</p>
+                <h2>How much water is enough?</h2>
+                <p>There isn't one number that suits everyone. What you need changes with your body size, how active you are, the weather, your health, and whether you are pregnant or breastfeeding.</p>
+                <p>Water, tea, coffee, milk and the water in food all count towards it. Spreading drinks across the day usually works better than drinking a lot at once, and many people drink more on hot days or when they sweat a lot.</p>
+                <p>If a doctor has given you a fluid limit, or you have kidney, heart or other conditions that affect fluids, follow your care team's advice instead of a general tracker.</p>
             </div>
 
             <div class="content-box phone-box no-print">
-                <h2>Do this on your phone: GapCalc on Google Play</h2>
-                <p>GapCalc is a calculator with a visual history tape. Its Woodworker Mode (Pro) adds fraction maths, a materials and board-foot calculator, a geometry calculator and a cut list optimizer.</p>
-                <div><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapcalc&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">GapCalc on Google Play</a></div>
+                <h2>Do this on your phone: GapWater on Google Play</h2>
+                <p>GapWater logs water in a tap with a progress ring and a daily streak, and counts coffee, tea and other drinks with their own hydration values.</p>
+                <div><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapwater&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">GapWater on Google Play</a></div>
             </div>
 
-            <p class="note no-print">Check measurements before you cut. This page runs entirely in your browser: what you type is not saved or sent anywhere, and it keeps working offline once loaded. No cookies, no tracking.</p>
+            <p class="note no-print">General information, not medical advice. This page runs entirely in your browser: what you type is not saved or sent anywhere, and it keeps working offline once loaded. No cookies, no tracking.</p>
         </main>
 
         <footer>
@@ -138,42 +145,15 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
     </div>
     <script>
 function $(id){return document.getElementById(id);}
-function v(id){var x=parseFloat($(id).value);return isNaN(x)?null:x;}
-function fmt(n,d){return Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});}
-function hm(m){m=Math.round(m);return Math.floor(m/60)+' h '+(m%60)+' min';}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function addDays(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
-function parseDate(s){if(!s)return null;var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
-function dstr(d){return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});}
-function rows(n,cells){var h='';for(var i=0;i<n;i++){h+='<tr>'+new Array(cells+1).join('<td></td>')+'</tr>';}return h;}
-
-function frac(s){
-  s=String(s).trim().replace(/["″]/g,'');if(!s)return null;
-  var m=s.match(/^(-?\d+)[\s-]+(\d+)\/(\d+)$/);if(m){var w=+m[1],x=+m[2]/+m[3];return w<0?w-x:w+x;}
-  m=s.match(/^(-?\d+)\/(\d+)$/);if(m)return +m[2]?(+m[1])/(+m[2]):null;
-  var n=Number(s);return isNaN(n)?null:n;
+function build(){
+  var n=Math.round(parseFloat($('n').value));if(isNaN(n)||n<1)n=1;if(n>24)n=24;
+  var h='';for(var i=1;i<=n;i++){h+='<div class="glass"><i></i>'+i+'</div>';}
+  $('sGlasses').innerHTML=h;
+  var g=$('gs').value.trim();$('sSize').textContent=g?'One glass = '+g:'';
 }
-function gcd(a,b){return b?gcd(b,a%b):a;}
-function toFrac(x,den){var neg=x<0;x=Math.abs(x);var n=Math.round(x*den),w=Math.floor(n/den),r=n%den;var s='';
-  if(r){var g=gcd(r,den);s=(r/g)+'/'+(den/g);}
-  return (neg&&n?'-':'')+(w?(w+(s?' '+s:'')):(s||'0'));}
-function exact(x){for(var d=1;d<=1024;d*=2){if(Math.abs(x*d-Math.round(x*d))<1e-9)return toFrac(x,d);}return null;}
-function bf(){
-  var t=frac($('t').value),w=frac($('w').value),l=frac($('l').value),q=Math.max(1,Math.round(v('q')||1)),pr=v('pr'),o=$('out1');
-  if(!t||!w||!l||t<=0||w<=0||l<=0){o.innerHTML='<p class="error">Enter thickness, width and length, for example 3/4, 5 1/2 or 8.</p>';return;}
-  var lf=$('lu').value==='in'?l/12:l,each=t*w*lf/12,all=each*q;
-  o.innerHTML='<p class="big">'+fmt(all,2)+' board feet</p><p>'+fmt(each,2)+' per board &times; '+q+'</p>'+(pr?'<p>Cost: <strong>'+fmt(all*pr,2)+'</strong></p>':'');
-}
-function fr(){
-  var a=frac($('a').value),b=frac($('b').value),op=$('op').value,o=$('out2'),r;
-  if(a===null||b===null){o.innerHTML='<p class="error">Type numbers like 3/4, 1 3/4 or 2.5.</p>';return;}
-  if(op==='+')r=a+b;else if(op==='-')r=a-b;else if(op==='*')r=a*b;else{if(b===0){o.innerHTML='<p class="error">Can\'t divide by zero.</p>';return;}r=a/b;}
-  var ex=exact(r);
-  o.innerHTML='<p class="big">'+(ex||toFrac(r,16))+(ex?'':' (nearest 1/16)')+'</p><p>Decimal: '+fmt(r,4)+(ex?' &middot; Nearest 1/16: '+toFrac(r,16):'')+'</p>';
-}
-['t','w','l','lu','q','pr'].forEach(function(id){$(id).addEventListener('input',bf);});
-['a','op','b'].forEach(function(id){$(id).addEventListener('input',fr);});
-bf();fr();
+['n','gs'].forEach(function(id){$(id).addEventListener('input',build);});
+build();
     </script>
 </body>
 </html>

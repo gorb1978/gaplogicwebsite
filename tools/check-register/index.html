@@ -55,6 +55,10 @@ table.data th { color: var(--text-main); }
 .sheet .tall td { height: 64px; }
 .sheet .foot { font-size: 0.72rem; margin-top: 8px; color: #333; }
 .sheet .box { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #000; }
+.sheet .qr-foot { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 10px; border-top: 1px solid #999; page-break-inside: avoid; }
+.sheet .qr-foot img { width: 72px; height: 72px; flex: none; }
+.sheet .qr-foot p { margin: 0; font-size: 0.8rem; color: #000; }
+.content-box p.local-note { font-size: 0.9rem; }
 footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; color: var(--text-muted); font-size: 0.875rem; }
 .hub a { color: var(--text-main); }
 @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
@@ -93,6 +97,7 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
 
             <div class="content-box no-print">
                 <h2>Fill in the top <small style="font-weight: 400; color: var(--text-muted);">(optional)</small></h2>
+                <p class="local-note">Only you can see what you type here. Nothing is saved; refresh to clear.</p>
                 <div class="grid">
                     <label>Account name <input type="text" id="acct"></label>
                     <label>Balance brought forward <input type="number" id="fwd" step="0.01"></label>
@@ -108,9 +113,10 @@ footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255,
                         <tbody id="sRows"></tbody>
                     </table>
                     <p class="foot">&#10003; = cleared on your statement. gaplogicsoftware.com/tools/check-register</p>
+                    <div class="qr-foot"><img src="../qr/gapregister.png" alt="QR code linking to GapRegister on Google Play" width="72" height="72"><p>Tired of paper? Log this on your phone: <strong>GapRegister</strong>, free on Google Play.</p></div>
                 </div>
             </div>
-            <div class="no-print" style="text-align: center;"><button type="button" class="btn" onclick="window.print()">Print or save as PDF</button></div>
+            <div class="no-print" style="text-align: center; margin-bottom: 32px;"><button type="button" class="btn" onclick="window.print()">Print or save as PDF</button></div>
 
             <div class="content-box no-print">
                 <h2>Balance your register against your statement</h2>
@@ -162,7 +168,7 @@ function rows(n,cells){var h='';for(var i=0;i<n;i++){h+='<tr>'+new Array(cells+1
 function sheet(){
   var f=v('fwd'),h='';
   if(f!==null)h+='<tr><td></td><td></td><td>Balance brought forward</td><td></td><td></td><td></td><td>'+fmt(f,2)+'</td></tr>';
-  $('sRows').innerHTML=h+rows(f!==null?25:26,7);
+  $('sRows').innerHTML=h+rows(f!==null?22:23,7);
   $('sAcct').textContent=$('acct').value.trim()||'______________________';
 }
 function rec(){
