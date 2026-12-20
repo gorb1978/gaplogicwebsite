@@ -6,6 +6,27 @@ start of a session and update it (mark done / add new items) whenever you touch
 
 ## Open
 
+- [x] **2026-12-20 (directive D-047 item 2, Josh's yes for this one deploy; launcher website run):** robots.txt + sitemap.xml
+      (/, apps.html, /tools/, /sleep-diary/, the 12 tool pages, privacy.html; no unreleased apps); index.html head: Google
+      site verification meta, meta description, canonical, Open Graph, Organization JSON-LD; apps.html head: description,
+      canonical, Open Graph, SoftwareApplication JSON-LD for the 12 live apps (no prices, ratings or review counts).
+      Mobile nav: under 768px the nav links now wrap into a visible row instead of `display:none`, on index, apps,
+      /sleep-diary/, /tools/ and the 12 tool pages (checked in 390px iframes and at 1280px).
+      Homepage: GapGarage and GapIncident cards added; GapBudget, GapLock and GapNotes cards removed from index.html and
+      apps.html (approved 2026-12-18). GapMed/GapBudget/GapJournal icons resized to 256x256 (3.8 MB/4.6 MB/0.9 MB -> ~50-60 KB).
+      apps.html prices: $5.99 GapFluid, GapJournal, GapApprentice, GapSeizure, GapReintro; $4.99 GapCalc, GapOwe; others
+      unchanged. GapSeizure Pro line now "Local pill photos and a "questions for my doctor" notepad that goes into your PDF."
+      Netlify credits could not be read from here (no CLI/API access); estimated well above 50 from the logged history
+      (197 on 12-10, about three deploys since). After this push: Cowork tells Antigravity to verify Search Console and
+      submit the sitemap (bridge_outbox.txt line written).
+- [ ] **privacy.html mobile nav still hidden under 768px** (`.nav-links { display: none; }`). D-047 had no OK to change
+      privacy.html, so it was left alone. Needs a directive that carries Josh's OK for privacy.html (one-line CSS fix, same as
+      the other pages). privacy.html's policy text still names GapBudget and GapLock (app lists, GapLock permissions section);
+      fine for a policy that covers future apps, but review when privacy.html is next opened.
+- [ ] **Unused icons:** `Gap Budget App Icon.png` and `Gap Lock App Icon.png` are no longer referenced by any page (cards
+      removed 2026-12-20). Keep for when those apps ship, or delete in a later batch.
+- [ ] **/sleep-diary/ nav has no "Free Tools" link** (only Home, Applications, Privacy Policy). Add in the next batch.
+
 - [x] **2026-12-18/19 (Josh approved the tools pages 29b0211 and one push):** Pinterest `p:domain_verify` meta in index.html head;
       footer social links (YouTube, TikTok, Instagram, Pinterest; new tab, rel=noopener) on every page incl. /sleep-diary/;
       QR code (110px, white padding, "Scan to get it on your phone", hidden under 700px) under every live-app Play button on
