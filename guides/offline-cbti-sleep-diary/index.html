@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline Sleep Diary for CBT-I on Android (No Subscription, No Account) | GapLogic</title>
+    <meta name="description" content="Gap Journal is a sleep diary for CBT-I on Android: log each night, see your sleep efficiency, no account, no ads and no subscription. Plus a free printable sleep diary.">
+    <link rel="canonical" href="https://gaplogicsoftware.com/guides/offline-cbti-sleep-diary/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="GapLogic">
+    <meta property="og:title" content="Offline Sleep Diary for CBT-I on Android (No Subscription, No Account) | GapLogic">
+    <meta property="og:description" content="Gap Journal is a sleep diary for CBT-I on Android: log each night, see your sleep efficiency, no account, no ads and no subscription. Plus a free printable sleep diary.">
+    <meta property="og:url" content="https://gaplogicsoftware.com/guides/offline-cbti-sleep-diary/">
+    <meta property="og:image" content="https://gaplogicsoftware.com/splash_logo.png">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is there an offline sleep diary for CBT-I on Android without a subscription?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Gap Journal is a sleep diary for CBT-I on Android with no account, no ads and no subscription. Morning logging, automatic sleep efficiency, 7-day charts and CSV export are free; an optional one-time Pro unlock adds unlimited history, 30-day trends and a PDF export. It is a logging tool, not a medical device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is sleep efficiency calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sleep efficiency is total sleep time divided by time in bed, multiplied by 100. You can work it out for one night with the free calculator at gaplogicsoftware.com/tools/sleep-efficiency-calculator/, or let Gap Journal calculate it for every night you log."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a free printable sleep diary?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. GapLogic has a free printable sleep diary PDF at gaplogicsoftware.com/sleep-diary/. You can print it and fill it in by hand, with no sign-up."
+          }
+        }
+      ]
+    }
+    </script>
+    <style>
+:root { --bg-dark: #020617; --bg-card: #0f172a; --text-main: #f8fafc; --text-muted: #94a3b8; --accent-blue: #0ea5e9; --accent-teal: #14b8a6; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 32px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+.logo img { height: 48px; width: auto; object-fit: contain; }
+.nav-links a { color: var(--text-muted); text-decoration: none; margin-left: 32px; font-weight: 500; }
+.nav-links a:hover, .nav-links a.active { color: var(--text-main); }
+.page-header { padding: 48px 0 24px; text-align: center; }
+.page-header h1 { font-size: 2rem; line-height: 1.25; max-width: 820px; margin: 0 auto; }
+.page-header p { color: var(--text-muted); max-width: 720px; margin: 12px auto 0; }
+.tool { max-width: 820px; margin: 0 auto; }
+.content-box { background: var(--bg-card); padding: 28px; border-radius: 20px; margin-bottom: 24px; }
+.content-box h2 { margin-bottom: 12px; font-size: 1.35rem; }
+.content-box h3 { margin: 16px 0 8px; font-size: 1.05rem; }
+.content-box p, .content-box li { color: var(--text-muted); margin-bottom: 10px; }
+.content-box ul, .content-box ol { padding-left: 22px; margin-bottom: 10px; }
+.content-box strong { color: var(--text-main); }
+.content-box a { color: var(--text-main); }
+.answer { border: 1px solid rgba(20, 184, 166, 0.45); }
+.answer p { color: var(--text-main); }
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; margin-top: 8px; min-width: 480px; }
+table.data th, table.data td { border-bottom: 1px solid #1e293b; padding: 8px; text-align: left; vertical-align: top; color: var(--text-muted); }
+table.data th { color: var(--text-main); }
+.btn { display: inline-block; background: var(--text-main); color: var(--bg-dark); padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; margin-top: 16px; border: 0; cursor: pointer; font-size: 1rem; }
+.phone-box { text-align: center; border: 1px solid rgba(14, 165, 233, 0.45); }
+.phone-box p { max-width: 640px; margin-left: auto; margin-right: auto; }
+.note { font-size: 0.875rem; text-align: center; color: var(--text-muted); margin: 8px auto 24px; max-width: 720px; }
+.qr-under { margin-top: 16px; text-align: center; }
+.qr-under img { display: block; width: 122px; height: 122px; margin: 0 auto 6px; padding: 6px; background: #fff; border-radius: 8px; }
+.qr-under span { font-size: 0.85rem; color: var(--text-muted); }
+.apps { list-style: none; padding-left: 0 !important; }
+.apps li { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid #1e293b; margin-bottom: 0; }
+.apps li:last-child { border-bottom: 0; }
+.apps img { width: 56px; height: 56px; border-radius: 12px; flex: none; }
+.facts { display: grid; grid-template-columns: 180px 1fr; gap: 8px 18px; }
+.facts dt { color: var(--text-main); font-weight: 600; }
+.facts dd { color: var(--text-muted); }
+footer { margin-top: 64px; padding: 40px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; color: var(--text-muted); font-size: 0.875rem; }
+footer .social a { color: inherit; text-decoration: underline; margin: 0 8px; }
+footer .social a:hover { color: var(--text-main); }
+@media (max-width: 768px) { nav { flex-wrap: wrap; gap: 8px; padding: 20px 0; } .nav-links { display: flex; flex-wrap: wrap; gap: 4px 20px; width: 100%; } .nav-links a { margin-left: 0; padding: 8px 0; display: inline-block; } .page-header h1 { font-size: 1.6rem; } .content-box { padding: 20px; } .facts { grid-template-columns: 1fr; gap: 2px 0; } .facts dd { margin-bottom: 10px; } table.data { min-width: 0; font-size: 0.85rem; } table.data th, table.data td { padding: 6px 4px; } }
+@media (max-width: 699px) { .qr-under { display: none; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="../../index.html" class="logo"><img src="../../splash_logo.png" alt="GapLogic Software Studio Logo"></a>
+            <div class="nav-links">
+                <a href="../../index.html">Home</a>
+                <a href="../../apps.html">Applications</a>
+                <a href="../../tools/index.html">Free Tools</a>
+                <a href="../../privacy.html">Privacy Policy</a>
+            </div>
+        </nav>
+        <section class="page-header">
+            <h1>Is there an offline sleep diary for CBT-I on Android with no subscription?</h1>
+            <p>A short answer first, then what the app logs, how it compares with a paper diary, and common questions.</p>
+        </section>
+        <main class="tool">
+            <div class="content-box answer">
+                <p><strong>Short answer:</strong> Yes. <strong>Gap Journal</strong> is a sleep diary and bedtime planner for Android that you can keep for CBT-I. Each morning you log bedtime, how long it took to fall asleep, time awake in the night (WASO), final wake time and out-of-bed time, and it calculates your sleep efficiency for every night you log. It has no account, no ads and no subscription: the diary is free, and an optional one-time Pro unlock adds more. Gap Journal is a logging tool, not a medical device.</p>
+            </div>
+            <div class="content-box">
+                <h2>What is free and what Pro adds</h2>
+                <h3>Free</h3>
+                <ul><li>Sleep onset latency and wake after sleep onset (WASO) tracking.</li><li>Automatic sleep efficiency for every night you log.</li><li>7-day trend charts for sleep efficiency and WASO.</li><li>CSV spreadsheet export of your sleep log.</li></ul>
+                <h3>Pro (one-time unlock, never a subscription)</h3>
+                <ul><li>Unlimited history and 30-day trends.</li><li>Sleep debt tracker and a colour-coded monthly sleep calendar.</li><li>Lifestyle notes (caffeine, alcohol, screen time, medication, naps) and a private dream journal.</li><li>Wake-up alarm, ambient sleep sounds and a 4-7-8 breathing tool.</li><li>PDF Health Record export to bring to an appointment.</li></ul>
+                <p>Full details: <a href="../../apps.html#gapjournal">Gap Journal on the Applications page</a>.</p>
+            </div>
+            <div class="content-box">
+                <h2>Paper sleep diary or Gap Journal?</h2>
+                <div class="table-wrap"><table class="data"><thead><tr><th></th><th>Paper sleep diary</th><th>Gap Journal</th></tr></thead><tbody>
+                    <tr><th>Cost</th><td>Free (print it)</td><td>Free diary; optional one-time Pro unlock</td></tr>
+                    <tr><th>Sleep efficiency</th><td>You work it out by hand</td><td>Calculated for every night you log</td></tr>
+                    <tr><th>Trends</th><td>You read across the pages</td><td>7-day charts free; 30-day trends with Pro</td></tr>
+                    <tr><th>Account or sign-up</th><td>None</td><td>None</td></tr>
+                    <tr><th>Sharing with your clinician</th><td>Hand over the sheets</td><td>CSV export free; PDF with Pro</td></tr>
+                </tbody></table></div>
+                <p>Prefer paper? Try the <a href="../../tools/sleep-efficiency-calculator/">free sleep efficiency calculator</a> or the <a href="../../sleep-diary/">free printable sleep diary</a>.</p>
+            </div>
+            <div class="content-box">
+                <h2>Common questions</h2>
+                <h3>Is there an offline sleep diary for CBT-I on Android without a subscription?</h3>
+                <p>Yes. Gap Journal is a sleep diary for CBT-I on Android with no account, no ads and no subscription. Morning logging, automatic sleep efficiency, 7-day charts and CSV export are free; an optional one-time Pro unlock adds unlimited history, 30-day trends and a PDF export. It is a logging tool, not a medical device.</p>
+                <h3>How is sleep efficiency calculated?</h3>
+                <p>Sleep efficiency is total sleep time divided by time in bed, multiplied by 100. You can work it out for one night with the free calculator at gaplogicsoftware.com/tools/sleep-efficiency-calculator/, or let Gap Journal calculate it for every night you log.</p>
+                <h3>Is there a free printable sleep diary?</h3>
+                <p>Yes. GapLogic has a free printable sleep diary PDF at gaplogicsoftware.com/sleep-diary/. You can print it and fill it in by hand, with no sign-up.</p>
+            </div>
+            <div class="content-box phone-box">
+                <h2>Gap Journal on Google Play</h2>
+                <p>Free to download, with an optional one-time Pro unlock. No ads, no account, no subscription.</p>
+                <div><a href="https://play.google.com/store/apps/details?id=com.gaplogic.gapjournal&amp;listing=website" class="btn" target="_blank" rel="noopener noreferrer">Gap Journal on Google Play</a><div class="qr-under"><img src="../../tools/qr/gapjournal.png" alt="QR code linking to Gap Journal on Google Play" width="122" height="122"><span>Scan to get it on your phone</span></div></div>
+            </div>
+            <p class="note">Gap Journal is not a medical device and does not diagnose, treat, cure or prevent any medical condition. Talk to a healthcare professional about your sleep.</p>
+        </main>
+        <footer>
+            <p>&copy; 2026 GapLogic, LLC. All rights reserved.</p>
+            <p>Contact Administration: support@gaplogicsoftware.com</p>
+            <p class="social"><a href="https://www.youtube.com/channel/UC5NqmhbL1_TgYG2aBCBV3KA" target="_blank" rel="noopener">YouTube</a> <a href="https://www.tiktok.com/@gaplogicsoftware" target="_blank" rel="noopener">TikTok</a> <a href="https://www.instagram.com/gaplogicsoftware/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.pinterest.com/gaplogicsoftware/" target="_blank" rel="noopener">Pinterest</a></p>
+        </footer>
+    </div>
+</body>
+</html>

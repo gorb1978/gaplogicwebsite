@@ -6,6 +6,13 @@ resolved or a new one comes up.
 
 ## Open
 
+- [ ] **privacy.html still has data-location wording (found by D-053, 2026-12-21):** "stored on your personal device",
+      GapRegister "lives in a single database on this device, and we never receive it", GapSeizure / GapApprentice "kept in
+      a database on your phone". A website run may change privacy.html only with Josh's OK in the directive; say yes in a
+      Cowork directive (or have it go through the legal wording review) to fix them. Details in TODO.md.
+- [ ] **Check Netlify > Usage & billing after the D-053 push (2026-12-21):** the run estimated ~85 credits before the
+      push (it can't read Netlify). If it is lower than expected, pause website pushes until the 28th.
+
 - [x] **Push the D-044 free tools pages (pushed 2026-12-19 with Josh's OK; Cowork D-043 website listing name still to confirm, see TODO.md):** 12 pages under
       /tools/ (revised 2026-12-18: three pages renamed, QR print footers, see TODO.md; Josh previews first) plus the hub and a "Free Tools" nav link. Needs Josh's (or Lee's) yes and push, once,
       after Netlify > Usage & billing shows 50+ credits. Ideally after Cowork has created the

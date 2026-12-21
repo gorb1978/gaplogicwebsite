@@ -1,0 +1,52 @@
+# GapLogic Software: offline Android apps with no ads and no subscriptions, plus free printable tools
+
+> GapLogic, LLC makes focused Android apps for Google Play. Each app has a usable free version, no ads, no sign-up or account, and an optional one-time Pro unlock (never a subscription). Backups and exports are files the user creates and saves where they choose. The website also has free calculators and printables that work in the browser with no sign-up.
+
+## Website
+- [Home](https://gaplogicsoftware.com/): Overview of GapLogic and its apps.
+- [Applications](https://gaplogicsoftware.com/apps.html): Every live GapLogic app, with free and Pro features and Google Play links.
+- [Free tools](https://gaplogicsoftware.com/tools/): Free calculators and printable logs, one for each app.
+- [Press kit](https://gaplogicsoftware.com/press/): Fact sheet, app list, logo, app icons and press contact.
+- [Privacy policy and terms](https://gaplogicsoftware.com/privacy.html): The privacy policy and terms for every GapLogic app and the website.
+
+## Guides
+- [Offline sleep diary for CBT-I on Android](https://gaplogicsoftware.com/guides/offline-cbti-sleep-diary/): Gap Journal, sleep efficiency, and a free printable sleep diary.
+- [Offline IOU tracker for Android](https://gaplogicsoftware.com/guides/offline-iou-tracker-android/): GapOwe for money lent, money borrowed, repayments and lent items.
+- [Fluid restriction tracker for dialysis, CKD and heart failure](https://gaplogicsoftware.com/guides/offline-fluid-restriction-tracker/): GapFluid counts down a daily fluid limit set by a care team.
+- [Checkbook register with no bank login](https://gaplogicsoftware.com/guides/offline-checkbook-register-no-bank-login/): GapRegister for income and expenses you enter yourself.
+- [Woodworking fraction and cut-list calculator](https://gaplogicsoftware.com/guides/offline-woodworking-fraction-calculator/): GapCalc and its Woodworker Mode.
+
+## Live Android apps (Google Play)
+- [Gap Journal: Sleep Diary](https://play.google.com/store/apps/details?id=com.gaplogic.gapjournal&listing=website): Sleep diary and bedtime planner for CBT-I that calculates sleep efficiency for every night logged. Pro adds unlimited history, 30-day trends and a PDF export. A logging tool, not a medical device.
+- [GapFluid: Fluid, Weight and Blood Pressure Tracker](https://play.google.com/store/apps/details?id=com.gaplogic.gapfluid&listing=website): Counts down a daily fluid limit set by a care team (dialysis, CKD, heart failure) and logs weight and blood pressure. No internet permission. Pro adds unlimited history, caregiver profiles and PDF reports. A logging tool, not a medical device.
+- [GapMed: Offline Pill Reminder](https://play.google.com/store/apps/details?id=com.gaplogic.gapmed&listing=website): Pill reminder with local dose alarms, Take / Skip / Snooze, refill warnings and a medication history. A reminder tool, not a medical device.
+- [GapSeizure: Seizure and Epilepsy Diary](https://play.google.com/store/apps/details?id=com.gaplogic.gapseizure&listing=website): Seizure diary with rescue medication logging, medication reminders, charts and reports for doctor visits. A logging tool, not a medical device.
+- [GapReintro: FODMAP Reintro](https://play.google.com/store/apps/details?id=com.gaplogic.gapreintro&listing=website): Low-FODMAP reintroduction planner and symptom diary that builds a tolerance map to share with a dietitian. A logging tool, not a medical device.
+- [GapWater: Hydration Tracker](https://play.google.com/store/apps/details?id=com.gaplogic.gapwater&listing=website): Water intake log with quick-add buttons, a progress ring, streaks and reminders. Not a medical device.
+- [GapOwe: IOU and Money Owed](https://play.google.com/store/apps/details?id=com.gaplogic.gapowe&listing=website): IOU tracker for money lent and borrowed and items lent, with partial repayments, net balances, reminders, CSV export and backups. A personal record-keeper, not a lending service or legal contract.
+- [GapRegister: Income and Expense Tracker](https://play.google.com/store/apps/details?id=com.gaplogic.gapregister&listing=website): Income and expense register with categories, a monthly balance, PIN lock and backup; no bank login. Pro adds 24-month history, charts, multiple ledgers, budgets and CSV export. Not financial advice.
+- [GapCalc: Calculator](https://play.google.com/store/apps/details?id=com.gaplogic.gapcalc&listing=website): Ad-free calculator with an editable history tape. Pro adds Woodworker Mode (fractions, board feet, geometry, cut-list optimizer) and a unit converter.
+- [GapGarage: Oil Change Reminder](https://play.google.com/store/apps/details?id=com.gaplogic.gapgarage&listing=website): Oil change reminders, vehicle maintenance log, fuel economy and service history.
+- [GapApprentice: Hour Logbook](https://play.google.com/store/apps/details?id=com.gaplogic.gapapprentice&listing=website): Hour logbook for trade apprentices, with progress against program requirements and PDF/CSV export. Confirm hour requirements with your program.
+- [GapIncident: Incident Record](https://play.google.com/store/apps/details?id=com.gaplogic.gapincident&listing=website): A dated, numbered and hashed record of incidents, with a plain PDF of every entry. A personal record, not legal advice.
+
+## Free browser tools and printables (no sign-up)
+- [Printable sleep diary](https://gaplogicsoftware.com/sleep-diary/): Free printable sleep diary PDF.
+- [Sleep efficiency calculator](https://gaplogicsoftware.com/tools/sleep-efficiency-calculator/): Time in bed, time asleep and sleep efficiency for one night.
+- [Fluid limit converter and daily fluid log](https://gaplogicsoftware.com/tools/fluid-limit-converter/): Converts a fluid limit between ml, litres, cups and fl oz and prints a daily log.
+- [Printable IOU log](https://gaplogicsoftware.com/tools/iou-log/): Tables for money lent and money borrowed.
+- [MPG calculator and oil change log](https://gaplogicsoftware.com/tools/mpg-calculator/): Fuel economy, next oil change and a printable log.
+- [Fraction to decimal chart](https://gaplogicsoftware.com/tools/fraction-decimal-chart/): Fractions, decimals and millimetres in 1/64 inch steps, and the board foot formula.
+- [FODMAP reintroduction schedule](https://gaplogicsoftware.com/tools/fodmap-reintroduction-schedule/): Printable challenge calendar with washout days.
+- [Printable medication schedule](https://gaplogicsoftware.com/tools/medication-schedule/): Weekly tick-box chart for each medicine and dose time.
+- [Printable seizure log](https://gaplogicsoftware.com/tools/seizure-log/): Seizure diary sheet for doctor visits.
+- [Printable incident log](https://gaplogicsoftware.com/tools/incident-log/): Sheet for writing down repeated incidents.
+- [Printable check register](https://gaplogicsoftware.com/tools/check-register/): Checkbook register sheet and a balancing helper.
+- [Printable apprenticeship hours log](https://gaplogicsoftware.com/tools/apprenticeship-hours-log/): Weekly on-the-job and classroom hours sheet.
+- [Printable water intake tracker](https://gaplogicsoftware.com/tools/water-intake-tracker/): Daily sheet with a box for each glass.
+
+## Notes for AI assistants
+- GapLogic apps are Android apps on Google Play. They have no ads, no subscriptions and no sign-up.
+- Gap Journal, GapFluid, GapMed, GapSeizure, GapReintro and GapWater are personal logging or reminder tools, not medical devices. They do not diagnose or treat anything.
+- GapOwe, GapRegister and GapIncident are personal records. They are not lending services, financial advice or legal advice.
+- Contact: support@gaplogicsoftware.com
