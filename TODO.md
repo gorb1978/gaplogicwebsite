@@ -6,6 +6,17 @@ start of a session and update it (mark done / add new items) whenever you touch
 
 ## Open
 
+- [ ] **PENDING FOR THE NEXT DEPLOY JOSH APPROVES (do not push before then; RULES.md section 12 Netlify rule):**
+      (a) **GapOwe "Lent items" moved from Free to Pro** (D-060 item 2 / D-048 item 4; committed locally 2026-12-21, launcher
+      website run). apps.html GapOwe card: the "Lent items" line is now the first Pro line. Same move made on
+      `/guides/offline-iou-tracker-android/` (its Free/Pro lists copied the card; left as is it would contradict the card).
+      Other site mentions ("money lent & borrowed and lent items" on index.html, llms.txt, /press/, the guide's short answer
+      and FAQ, JSON-LD descriptions) only say GapOwe tracks lent items, not that it is free, so they stay. **Push only
+      after GapOwe 1.0.5 (vc9) is live on Play** (staged at 10%, waiting on Josh's Submit); before that, the live 1.0.4
+      still has lent items free. (b) **GapPlant card**: add when GapPlant is live (D-060 keeps both on this list; no GapPlant
+      card exists on the site yet). After the push: fetch apps.html and the guide, check the GapOwe Free list has no
+      "Lent items" line.
+
 - [x] **2026-12-21 (directive D-053, Josh's yes for this one deploy; launcher website run):** (1) apps.html wording:
       GapRegister "All data is kept in a local SQLite database on your device, and we never receive it." -> "GapRegister has
       no account, no bank login and no servers of its own." (backup caveat now says "your GapRegister records"; NOT "no
