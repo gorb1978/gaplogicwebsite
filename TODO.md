@@ -6,6 +6,23 @@ start of a session and update it (mark done / add new items) whenever you touch
 
 ## Open
 
+- [ ] **D-076 (2026-12-22 16:03, THE PUSH): IN PROGRESS, NOT PUSHED.** Done locally: the five privacy boxes (GapMed,
+      GapCalc, GapFluid, GapWater, GapReintro) inserted word for word from drafts/privacy/final/ right after the GapPlant
+      box (same legal-section), local commit after cece2c7. Checks: tags balance, local links resolve, no overflow at
+      390px (iframe) and 1280px, no drafts/ or qa/ in the diff, "Last Updated: December 2026" kept. qa-reviewer second
+      check: PASS, no MUST. That run had already finished its report, so it did not push. **Next run:** (a) confirm GapOwe 1.0.5 is really live
+      (reviewer SHOULD: GapOwe/STATUS.md 12-22 14:58 still says "Production 1.0.4 vc7, waiting on Josh's Submit of 1.0.5",
+      while D-067 says live at 10%); if it is not live, leave 9547065 out of the push; (b) push once with an estimated
+      50+ credits (~65 estimated 12-22, origin/main still 6d4a2a4 from 12-21, so no deploy on 12-22); (c) live check:
+      privacy.html should have 11 "What It Keeps and Where" boxes (5 live before); (d) record D-076 in
+      COWORK_DIRECTIVES_DONE.md. Do not commit the uncommitted CLAUDE.md STOP note with it (not this run's change).
+      Reviewer SHOULDs for a later batch (each needs Josh's OK for privacy.html): line ~325 "only ever copied off your
+      phone" (banned absolute wording; it also contradicts GapFluid's PDF/CSV exports); lines ~316-317 "We deliberately
+      exclude app settings" contradicts the GapMed/GapCalc boxes (settings in the backup), so add an exception line or narrow
+      it to GapRegister. NITs: section 7's no-network list lacks GapMed, GapCalc and GapWater; GapLock is named in the
+      section 1 list and the section 7 list although it is not live; the GapPlant card says "one-time Pro unlock" in the badge but
+      "one-time purchase" in the Pro heading.
+
 - [ ] **D-067 + D-068 BATCHED DEPLOY: ALL FOUR ITEMS READY, WAITING FOR THE PUSH (local commits only; do not push before
       Cowork's push directive).** Josh's yes (D-067, 2026-12-22 08:18 via Cowork) is for ONE deploy with exactly these
       changes; D-068 (2026-12-22 08:37, Josh: "you can add gaplant as part of that deploy") added item (4),
