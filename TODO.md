@@ -6,8 +6,9 @@ start of a session and update it (mark done / add new items) whenever you touch
 
 ## Open
 
-- [ ] **D-067 BATCHED DEPLOY: ALL THREE ITEMS READY, WAITING FOR THE PUSH (local commits only; do not push before Cowork's
-      push directive).** Josh's yes (D-067, 2026-12-22 08:18 via Cowork) is for ONE deploy with exactly these three changes,
+- [ ] **D-067 + D-068 BATCHED DEPLOY: ALL FOUR ITEMS READY, WAITING FOR THE PUSH (local commits only; do not push before
+      Cowork's push directive).** Josh's yes (D-067, 2026-12-22 08:18 via Cowork) is for ONE deploy with exactly these
+      changes; D-068 (2026-12-22 08:37, Josh: "you can add gaplant as part of that deploy") added item (4),
       pushed the day GapIncident 1.0.8 (vc9) shows live on Play. Cowork writes a short directive then. The push also needs
       50+ Netlify credits and no other deploy that day; if lower, hold and report. Nothing else goes into this deploy.
       (1) **GapIncident card** (apps.html; D-067 item 1, from GapIncident/design/website/apps_card_draft.html, Q-25 = A):
@@ -29,15 +30,23 @@ start of a session and update it (mark done / add new items) whenever you touch
       the draft's video was Unlisted until launch and D-052 replaces the Short on launch day; add one in a later batch
       once Cowork names the public video. Not added (outside D-067's "only these three changes"): GapPlant on the
       index.html home cards, apps.html JSON-LD, llms.txt, /press/, sitemap. Next batch.
-      **privacy.html has no GapPlant entry**: draft written at GapPlant/design/website_privacy_draft.html (untracked, in
-      the GapPlant folder so it can't ship). D-067 carries no OK for privacy.html: Josh must OK it in a directive.
+      (The GapPlant privacy.html entry is now item (4), D-068.)
       (3) **GapOwe "Lent items" as Pro** (D-060, local commit 9547065; kept). apps.html GapOwe card: "Lent items" is the
       first Pro line; same move on `/guides/offline-iou-tracker-android/`. Condition met: GapOwe 1.0.5 is live at 10%
       (D-067). Other mentions only say GapOwe tracks lent items, so they stay.
       Checks 2026-12-22: tags balance (html.parser, 0 unclosed), all 62 local src/href in apps.html resolve, no "$" amount
       in either card, rendered at 1280px and in a 390px iframe in headless Edge. Netlify credits estimated ~65 now (~85
       before the 12-21 D-053 push, -15 for it, ~3/day traffic); not readable from here. Billing period ends the 28th.
-      **After the push:** fetch apps.html (GapIncident Free list has "Up to 5 pictures", no "10 pictures"/"first";
+      (4) **GapPlant privacy section** (privacy.html; D-068, Josh's OK for this one privacy.html change): the box from
+      GapPlant/design/website_privacy_draft.html as written (comment block dropped), after the GapIncident box. Facts
+      re-checked 2026-12-22: GapPlant AndroidManifest removes INTERNET/ACCESS_NETWORK_STATE; D1(b) on Play's vc4 PASS.
+      Also added GapPlant to section 7's billing-library list ("In GapFluid, ..., GapIncident and GapPlant it has no
+      network access"), the list the other no-internet apps use. The intro app list already named GapPlant. Not
+      changed: GapPlant needs no "Android system backup" exception paragraph (its backup is on, the default rule), it is
+      not an 18+ app (section 10), no other app's text. "Last Updated: December 2026" kept (month format): **if the push
+      slips into January, change it to "January 2027" in the push run.** Checked 2026-12-22: tags balance, 5 local
+      links resolve, rendered at 1280px and in a 390px iframe in headless Edge.
+      **After the push:** fetch privacy.html (has "GapPlant: What It Keeps and Where"), apps.html (GapIncident Free list has "Up to 5 pictures", no "10 pictures"/"first";
       GapPlant card, icon and tools/qr/gapplant.png return 200; GapOwe Free list has no "Lent items") and the IOU guide.
 
 - [x] **2026-12-21 (directive D-053, Josh's yes for this one deploy; launcher website run):** (1) apps.html wording:
@@ -67,6 +76,10 @@ start of a session and update it (mark done / add new items) whenever you touch
       box "Every transaction, category and setting lives in a single database on this device, and we never receive it",
       GapSeizure / GapApprentice boxes "kept in a database on your phone". Needs a directive with Josh's (or the legal
       review's) OK for privacy.html.
+- [ ] **Live Play apps with no own box in privacy.html (D-068 item 3, report only, nothing changed):** GapMed, GapCalc,
+      GapJournal, GapFluid, GapWater, GapReintro (and GapRegister has only the "Example" box). Each is still covered by the
+      general sections, and GapFluid/GapWater/GapReintro are named in the backup section and section 2. Adding boxes needs
+      a directive with Josh's OK for privacy.html. (GapLock has a box but is not live on Play.)
 - [ ] **Older apps.html permission wording to re-check against D1(b):** GapCalc card ("requests zero network
       permissions", "No network permissions required whatsoever") and GapOwe ("No internet permission: GapOwe can't send
       your data anywhere"). Not in D-053's scope; confirm each app's live-build D1(b) evidence or soften.
