@@ -76,6 +76,12 @@ start of a session and update it (mark done / add new items) whenever you touch
       box "Every transaction, category and setting lives in a single database on this device, and we never receive it",
       GapSeizure / GapApprentice boxes "kept in a database on your phone". Needs a directive with Josh's (or the legal
       review's) OK for privacy.html.
+- [ ] **D-071 (2026-12-22): privacy boxes DRAFTED for GapMed, GapCalc, GapJournal, GapFluid, GapWater, GapReintro** in
+      `drafts/privacy/<app>.html`, request `qa/approvals/2026-12-22-privacy-drafts-d071.md` (both local only: drafts/ and qa/ are in
+      .git/info/exclude so they never reach the public repo or a deploy). privacy.html NOT changed. "No internet permission" only for
+      GapJournal vc51, GapFluid vc4, GapWater vc6/vc5 (live D1(b) PASS); missing for GapMed vc37, GapCalc vc24, GapReintro vc7. Also
+      not backed for the live build: privacy.html section 7 "no network access" for GapReintro, apps.html GapCalc "zero network
+      permissions". Next: Cowork/reviewer verdict, then a directive with Josh's OK to add the boxes.
 - [ ] **Live Play apps with no own box in privacy.html (D-068 item 3, report only, nothing changed):** GapMed, GapCalc,
       GapJournal, GapFluid, GapWater, GapReintro (and GapRegister has only the "Example" box). Each is still covered by the
       general sections, and GapFluid/GapWater/GapReintro are named in the backup section and section 2. Adding boxes needs
