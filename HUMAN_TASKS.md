@@ -6,6 +6,16 @@ resolved or a new one comes up.
 
 ## Open
 
+- [ ] **GapPlant has no privacy.html section (D-067, 2026-12-22):** GapPlant is live on Play but privacy.html has no
+      "GapPlant: What It Keeps and Where" box. Draft ready at GapPlant/design/website_privacy_draft.html (permissions,
+      notifications, Android backup, purchases; facts checked against the manifest and the Play-APK check). A website run may
+      add it only with Josh's OK for privacy.html in a directive. It can't join the D-067 deploy (that one is limited to
+      three changes).
+- [ ] **D-067 deploy (GapIncident card, GapPlant card, GapOwe lent items as Pro) is committed locally, waiting.** Cowork
+      writes the push directive when Play shows GapIncident 1.0.8 live; it needs 50+ Netlify credits (estimated ~65 on
+      2026-12-22, not readable from here) and no other deploy that day. If you check Netlify > Usage & billing, note the
+      figure for that run.
+
 - [ ] **privacy.html still has data-location wording (found by D-053, 2026-12-21):** "stored on your personal device",
       GapRegister "lives in a single database on this device, and we never receive it", GapSeizure / GapApprentice "kept in
       a database on your phone". A website run may change privacy.html only with Josh's OK in the directive; say yes in a

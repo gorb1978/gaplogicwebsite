@@ -6,16 +6,39 @@ start of a session and update it (mark done / add new items) whenever you touch
 
 ## Open
 
-- [ ] **PENDING FOR THE NEXT DEPLOY JOSH APPROVES (do not push before then; RULES.md section 12 Netlify rule):**
-      (a) **GapOwe "Lent items" moved from Free to Pro** (D-060 item 2 / D-048 item 4; committed locally 2026-12-21, launcher
-      website run). apps.html GapOwe card: the "Lent items" line is now the first Pro line. Same move made on
-      `/guides/offline-iou-tracker-android/` (its Free/Pro lists copied the card; left as is it would contradict the card).
-      Other site mentions ("money lent & borrowed and lent items" on index.html, llms.txt, /press/, the guide's short answer
-      and FAQ, JSON-LD descriptions) only say GapOwe tracks lent items, not that it is free, so they stay. **Push only
-      after GapOwe 1.0.5 (vc9) is live on Play** (staged at 10%, waiting on Josh's Submit); before that, the live 1.0.4
-      still has lent items free. (b) **GapPlant card**: add when GapPlant is live (D-060 keeps both on this list; no GapPlant
-      card exists on the site yet). After the push: fetch apps.html and the guide, check the GapOwe Free list has no
-      "Lent items" line.
+- [ ] **D-067 BATCHED DEPLOY: ALL THREE ITEMS READY, WAITING FOR THE PUSH (local commits only; do not push before Cowork's
+      push directive).** Josh's yes (D-067, 2026-12-22 08:18 via Cowork) is for ONE deploy with exactly these three changes,
+      pushed the day GapIncident 1.0.8 (vc9) shows live on Play. Cowork writes a short directive then. The push also needs
+      50+ Netlify credits and no other deploy that day; if lower, hold and report. Nothing else goes into this deploy.
+      (1) **GapIncident card** (apps.html; D-067 item 1, from GapIncident/design/website/apps_card_draft.html, Q-25 = A):
+      badge "Free ($3.99 Pro IAP)" -> "Free (one-time Pro unlock)"; Pro heading "GapIncident Pro ($3.99)" -> "GapIncident Pro
+      (one-time unlock)"; Free line "Up to 10 pictures, kept as they are, and your first evidence package." -> "Up to 5
+      pictures, kept as they are."; Pro lines -> "More cases." / "More pictures." / "The evidence package: a ZIP ...". The
+      longer live Core Philosophy (safety text) is kept, as the draft's own note says. Swept index.html, llms.txt, /press/,
+      the 5 guides, /tools/, JSON-LD: no other "10 pictures" or free-first-package text anywhere (grep zero hits).
+      NB: until 1.0.8 is live the Play listing still says "up to 10 pictures" and "Your first one is free" (checked
+      2026-12-22), which is why this waits for 1.0.8.
+      (2) **GapPlant card** (apps.html; D-067 item 2, from GapPlant/design/website_card_draft.html). GapPlant is live on
+      Play (listing "Updated on Dec 21, 2026", checked 2026-12-22). Every line checked against the live listing: dropped
+      "Dark, light or system theme, and text up to 200%." (not in the listing) and the "no internet permission" sentence (the
+      live listing's PRIVATE BY DESIGN no longer carries it, although the D1(b) check on Play's vc4 passed:
+      GapPlant/qa/evidence/d1b_vc4_2026-12-21/; it can come back once the listing says it). Added "no tracking" (in the
+      listing) and "A single payment, never a subscription." No price anywhere. Play link with `&listing=website`, QR
+      `tools/qr/gapplant.png` (node qrcode, `{margin:2, scale:5}`, the settings that reproduce gapincident.png byte for
+      byte), icon `Gap Plant App Icon.png` (copied from GapPlant/design/store/icon_512.png, 512 px, 51 KB). No video embed:
+      the draft's video was Unlisted until launch and D-052 replaces the Short on launch day; add one in a later batch
+      once Cowork names the public video. Not added (outside D-067's "only these three changes"): GapPlant on the
+      index.html home cards, apps.html JSON-LD, llms.txt, /press/, sitemap. Next batch.
+      **privacy.html has no GapPlant entry**: draft written at GapPlant/design/website_privacy_draft.html (untracked, in
+      the GapPlant folder so it can't ship). D-067 carries no OK for privacy.html: Josh must OK it in a directive.
+      (3) **GapOwe "Lent items" as Pro** (D-060, local commit 9547065; kept). apps.html GapOwe card: "Lent items" is the
+      first Pro line; same move on `/guides/offline-iou-tracker-android/`. Condition met: GapOwe 1.0.5 is live at 10%
+      (D-067). Other mentions only say GapOwe tracks lent items, so they stay.
+      Checks 2026-12-22: tags balance (html.parser, 0 unclosed), all 62 local src/href in apps.html resolve, no "$" amount
+      in either card, rendered at 1280px and in a 390px iframe in headless Edge. Netlify credits estimated ~65 now (~85
+      before the 12-21 D-053 push, -15 for it, ~3/day traffic); not readable from here. Billing period ends the 28th.
+      **After the push:** fetch apps.html (GapIncident Free list has "Up to 5 pictures", no "10 pictures"/"first";
+      GapPlant card, icon and tools/qr/gapplant.png return 200; GapOwe Free list has no "Lent items") and the IOU guide.
 
 - [x] **2026-12-21 (directive D-053, Josh's yes for this one deploy; launcher website run):** (1) apps.html wording:
       GapRegister "All data is kept in a local SQLite database on your device, and we never receive it." -> "GapRegister has
